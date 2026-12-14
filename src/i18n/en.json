@@ -1,0 +1,178 @@
+{
+  "navLeagues": "Leagues",
+  "navAlbum": "Album",
+  "navPrizes": "Prizes",
+  "navCta": "Join",
+  "waPrefix": "+1",
+  "eyebrow": "WOMEN'S WORLD CUP · BRAZIL 2027",
+  "h1a": "Predict.\nCollect.",
+  "h1b": "Show off.",
+  "lead": "The free prediction game for women's football. Start a league with your WhatsApp group, call the scores and fill your album of illustrated stamps.",
+  "cta1": "Save my spot, free",
+  "cta2": "See the album",
+  "newSticker": "NEW STAMP!",
+  "chips": [
+    "Free",
+    "Prizes in Mexico",
+    "Leagues with your group"
+  ],
+  "marquee": [
+    "64 matches",
+    "32 teams",
+    "Jun 24 – Jul 25",
+    "Mexico's women's league",
+    "Fill your album"
+  ],
+  "leaguesEyebrow": "PICK YOUR FOOTBALL",
+  "leaguesTitle": "One app, all your leagues",
+  "available": "Available",
+  "soon": "Coming soon",
+  "albumEyebrow": "WORLD CUP ALBUM",
+  "albumTitle": "32 teams, 32 stamps",
+  "albumLead": "Every correct pick brings you closer to the stamp of the team that played. Collect them all and show off your album in the group.",
+  "albumCta": "I want the printed album",
+  "stampHow": [
+    "Exact score",
+    "5-day streak",
+    "Called a 0 – 0",
+    "Get their match right",
+    "Get their match right",
+    "Get their match right"
+  ],
+  "howTitle": "How it works",
+  "steps": [
+    {
+      "n": "01",
+      "title": "Pick your football",
+      "body": "World Cup, Mexico's women's league and more. Sign up free with your email."
+    },
+    {
+      "n": "02",
+      "title": "Predict",
+      "body": "Fill a whole group in a minute. Each pick locks at kickoff."
+    },
+    {
+      "n": "03",
+      "title": "Show off",
+      "body": "Share the table and your stamps with your WhatsApp group in one tap."
+    }
+  ],
+  "ptsTitle": "How points work",
+  "ptsLead": "Knockout matches are worth more, so the table stays open until the final at the Maracanã.",
+  "rules": [
+    {
+      "label": "Exact score",
+      "pts": "5 pts"
+    },
+    {
+      "label": "Result + goal difference",
+      "pts": "3 pts"
+    },
+    {
+      "label": "Winner or draw only",
+      "pts": "2 pts"
+    },
+    {
+      "label": "Round of 16 to semifinals",
+      "pts": "x1.5"
+    },
+    {
+      "label": "Final and champion pick",
+      "pts": "x2 · +10"
+    }
+  ],
+  "prizesTitle": "Prizes",
+  "prizesNote": "Mexico only · 18+",
+  "grand": "GRAND PRIZE",
+  "shirt": "Your team's jersey",
+  "shirtBody": "For the #1 on the World Cup overall table.",
+  "prizesCta": "Save your spot and play for the jersey",
+  "medals": [
+    {
+      "title": "Hawk eye",
+      "body": "For the most exact scores."
+    },
+    {
+      "title": "Streak",
+      "body": "Prizes from our partner stores for long streaks."
+    },
+    {
+      "title": "Queen of the matchday",
+      "body": "For the top score of each matchday."
+    }
+  ],
+  "brandEyebrow": "FOR BRANDS",
+  "brandTitle": "Your brand in every WhatsApp group?",
+  "brandLead": "Sponsor a matchday, a league or the whole World Cup. We'll send you our packages and book a 15-minute call.",
+  "brandCta": "Become a sponsor",
+  "regTitle": "Save your spot",
+  "regLead": "We'll let you know as soon as predictions open. Early sign-ups get into the beta.",
+  "emailLabel": "Email",
+  "emailPh": "you@email.com",
+  "waLabel": "WhatsApp (optional)",
+  "albumWant": "Reserve a printed album for me (no payment, just so we know how many to print).",
+  "consent": "I agree to get updates from Iara and accept the privacy notice.",
+  "regNote": "No spam: we only write to tell you when to play.",
+  "regBtn": "Save my spot",
+  "inTitle": "You're in!",
+  "inMsg": "We'll email you when predictions open. Meanwhile, invite your group: a league is more fun with rivals.",
+  "inShare": "Invite my WhatsApp group",
+  "shareMsg": "I signed up for Iara, the free women's football prediction game for the 2027 World Cup. Want to start our league?",
+  "inBtn": "Keep exploring",
+  "regOk": "Done! We'll be in touch soon.",
+  "foot": "Iara Predictor · Free to play, no purchase necessary. Iara is not affiliated with FIFA, any league or its clubs.",
+  "rulesLink": "Official rules",
+  "privacy": "Privacy notice",
+  "metaTitle": "Iara — Free women's football prediction game | Brazil 2027",
+  "metaDescription": "Predict, collect and show off. The free women's football prediction game for the 2027 World Cup in Brazil. Save your spot and fill your album of illustrated stamps.",
+  "brand": "IARA",
+  "waPh": "55 1234 5678",
+  "langLabel": "Idioma / Language / Idioma",
+  "teams": [
+    "Mexico",
+    "Algeria",
+    "Brazil",
+    "Japan",
+    "USA",
+    "New Zealand"
+  ],
+  "leagues": [
+    {
+      "name": "Women's World Cup",
+      "sub": "Brasil 2027",
+      "available": true
+    },
+    {
+      "name": "Women's League",
+      "sub": "Mexico",
+      "available": true
+    },
+    {
+      "name": "NWSL",
+      "sub": "United States",
+      "available": false
+    },
+    {
+      "name": "Brasileirão",
+      "sub": "Feminino",
+      "available": false
+    },
+    {
+      "name": "WSL",
+      "sub": "England",
+      "available": false
+    }
+  ],
+  "stampAlt": [
+    "Illustrated stamp: player volleying",
+    "Illustrated stamp: player dribbling",
+    "Illustrated stamp: goalkeeper celebrating"
+  ],
+  "errorNetwork": "We couldn't connect. Check your connection and try again.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "retry": "Try again",
+  "legalPending": "[TEXTO LEGAL PENDIENTE]",
+  "backHome": "Back to home",
+  "lockedMark": "?",
+  "sponsorMailto": "mailto:[TU-CORREO]?subject=Patrocinio%20Iara"
+}

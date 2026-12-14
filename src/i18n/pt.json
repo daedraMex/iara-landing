@@ -1,0 +1,178 @@
+{
+  "navLeagues": "Ligas",
+  "navAlbum": "Álbum",
+  "navPrizes": "Prêmios",
+  "navCta": "Entrar",
+  "waPrefix": "+55",
+  "eyebrow": "COPA DO MUNDO FEMININA · BRASIL 2027",
+  "h1a": "Palpite.\nColecione.",
+  "h1b": "Mostre.",
+  "lead": "O bolão grátis do futebol feminino. Crie sua liga com o grupo do WhatsApp, acerte os placares e complete seu álbum de figurinhas ilustradas.",
+  "cta1": "Garanta sua vaga grátis",
+  "cta2": "Ver o álbum",
+  "newSticker": "FIGURINHA NOVA!",
+  "chips": [
+    "Grátis",
+    "Ligas com seu grupo",
+    "Figurinhas ilustradas"
+  ],
+  "marquee": [
+    "64 jogos",
+    "32 seleções",
+    "24 jun – 25 jul",
+    "Brasileirão Feminino em breve",
+    "Complete seu álbum"
+  ],
+  "leaguesEyebrow": "ESCOLHA SEU FUTEBOL",
+  "leaguesTitle": "Um app, todas as suas ligas",
+  "available": "Disponível",
+  "soon": "Em breve",
+  "albumEyebrow": "ÁLBUM DA COPA",
+  "albumTitle": "32 seleções, 32 figurinhas",
+  "albumLead": "Cada acerto te aproxima da figurinha da seleção que jogou. Colecione todas e mostre seu álbum no grupo.",
+  "albumCta": "Quero o álbum impresso",
+  "stampHow": [
+    "Placar exato",
+    "Sequência de 5 dias",
+    "Acertou um 0 – 0",
+    "Acerte o jogo",
+    "Acerte o jogo",
+    "Acerte o jogo"
+  ],
+  "howTitle": "Como funciona",
+  "steps": [
+    {
+      "n": "01",
+      "title": "Escolha seu futebol",
+      "body": "Copa do Mundo, liga feminina do México e mais. Cadastre-se grátis com seu e-mail."
+    },
+    {
+      "n": "02",
+      "title": "Dê seus palpites",
+      "body": "Preencha um grupo em um minuto. Cada palpite fecha quando o jogo começa."
+    },
+    {
+      "n": "03",
+      "title": "Mostre no grupo",
+      "body": "Compartilhe a tabela e suas figurinhas no grupo do WhatsApp com um toque."
+    }
+  ],
+  "ptsTitle": "Como somar pontos",
+  "ptsLead": "No mata-mata os pontos valem mais, para a tabela ser decidida até a final no Maracanã.",
+  "rules": [
+    {
+      "label": "Placar exato",
+      "pts": "5 pts"
+    },
+    {
+      "label": "Resultado + saldo de gols",
+      "pts": "3 pts"
+    },
+    {
+      "label": "Só vencedor ou empate",
+      "pts": "2 pts"
+    },
+    {
+      "label": "Oitavas às semifinais",
+      "pts": "x1.5"
+    },
+    {
+      "label": "Final e campeã apostada",
+      "pts": "x2 · +10"
+    }
+  ],
+  "prizesTitle": "Prêmios",
+  "prizesNote": "Prêmios físicos só no México",
+  "grand": "GRANDE PRÊMIO (MÉXICO)",
+  "shirt": "Camisa da sua seleção",
+  "shirtBody": "No Brasil você joga pela glória, pelas medalhas e pelo álbum.",
+  "prizesCta": "Garanta sua vaga e entre na disputa",
+  "medals": [
+    {
+      "title": "Olho de águia",
+      "body": "Para quem acertar mais placares exatos."
+    },
+    {
+      "title": "Sequência",
+      "body": "Medalhas para as maiores sequências de acertos."
+    },
+    {
+      "title": "Rainha da rodada",
+      "body": "Para a maior pontuação de cada rodada."
+    }
+  ],
+  "brandEyebrow": "PARA MARCAS",
+  "brandTitle": "Sua marca em cada grupo de WhatsApp?",
+  "brandLead": "Patrocine uma rodada, uma liga ou a Copa inteira. Enviamos os pacotes e marcamos uma conversa de 15 minutos.",
+  "brandCta": "Quero patrocinar",
+  "regTitle": "Garanta sua vaga",
+  "regLead": "Avisamos assim que os palpites abrirem. Quem se cadastrar primeiro entra no beta.",
+  "emailLabel": "E-mail",
+  "emailPh": "voce@email.com",
+  "waLabel": "WhatsApp (opcional)",
+  "albumWant": "Reserve um álbum impresso para mim (sem pagamento, só para sabermos quantos imprimir).",
+  "consent": "Aceito receber avisos da Iara e o aviso de privacidade.",
+  "regNote": "Sem spam: só escrevemos para avisar quando jogar.",
+  "regBtn": "Garantir minha vaga",
+  "inTitle": "Você está dentro!",
+  "inMsg": "Avisamos quando os palpites abrirem. Enquanto isso, chame seu grupo: liga boa tem rival.",
+  "inShare": "Convidar meu grupo do WhatsApp",
+  "shareMsg": "Me inscrevi na Iara, o bolão grátis do futebol feminino para a Copa 2027. Bora montar nossa liga?",
+  "inBtn": "Continuar vendo",
+  "regOk": "Pronto! Avisamos em breve.",
+  "foot": "Bolão Iara · Participação gratuita, sem necessidade de compra. A Iara não tem vínculo com a FIFA, ligas ou clubes.",
+  "rulesLink": "Regulamento",
+  "privacy": "Aviso de privacidade",
+  "metaTitle": "Iara — Bolão grátis do futebol feminino | Copa Brasil 2027",
+  "metaDescription": "Dê seus palpites, colecione e mostre. O bolão grátis do futebol feminino para a Copa do Mundo Brasil 2027. Garanta sua vaga e complete seu álbum de figurinhas ilustradas.",
+  "brand": "IARA",
+  "waPh": "55 1234 5678",
+  "langLabel": "Idioma / Language / Idioma",
+  "teams": [
+    "México",
+    "Argélia",
+    "Brasil",
+    "Japão",
+    "EUA",
+    "Nova Zelândia"
+  ],
+  "leagues": [
+    {
+      "name": "Copa Feminina",
+      "sub": "Brasil 2027",
+      "available": true
+    },
+    {
+      "name": "Liga Feminina",
+      "sub": "México",
+      "available": true
+    },
+    {
+      "name": "NWSL",
+      "sub": "Estados Unidos",
+      "available": false
+    },
+    {
+      "name": "Brasileirão",
+      "sub": "Feminino",
+      "available": false
+    },
+    {
+      "name": "WSL",
+      "sub": "Inglaterra",
+      "available": false
+    }
+  ],
+  "stampAlt": [
+    "Figurinha ilustrada: jogadora finalizando de voleio",
+    "Figurinha ilustrada: jogadora driblando",
+    "Figurinha ilustrada: goleira comemorando"
+  ],
+  "errorNetwork": "Não conseguimos conectar. Verifique sua conexão e tente novamente.",
+  "errorGeneric": "Algo deu errado. Tente novamente.",
+  "retry": "Tentar novamente",
+  "legalPending": "[TEXTO LEGAL PENDIENTE]",
+  "backHome": "Voltar ao início",
+  "lockedMark": "?",
+  "sponsorMailto": "mailto:[TU-CORREO]?subject=Patrocinio%20Iara"
+}

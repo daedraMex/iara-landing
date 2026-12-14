@@ -1,0 +1,60 @@
+---
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n';
+
+interface Props {
+  kind: 'privacy' | 'rules';
+}
+
+const { kind } = Astro.props;
+const lang = 'es' as const;
+const tr = t(lang);
+const heading = kind === 'privacy' ? tr.privacy : tr.rulesLink;
+const canonicalPath = kind === 'privacy' ? '/privacidad/' : '/bases/';
+---
+
+<Base
+  lang={lang}
+  title={`${heading} · ${tr.brand}`}
+  description={tr.metaDescription}
+  canonicalPath={canonicalPath}
+>
+  <main class="legal">
+    <a class="back" href="/">{tr.backHome}</a>
+    <h1>{heading}</h1>
+    <p class="pending">{tr.legalPending}</p>
+  </main>
+  <Footer lang={lang} t={tr} />
+</Base>
+
+<style>
+  .legal {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    min-height: 60vh;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  h1 {
+    margin: 24px 0 16px;
+    font-size: clamp(40px, 8vw, 64px);
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .pending {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+</style>

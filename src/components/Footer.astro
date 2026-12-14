@@ -1,0 +1,57 @@
+---
+import type { Dict, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>{t.foot}</span>
+    <span class="links">
+      <a href="/bases/">{t.rulesLink}</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacidad/">{t.privacy}</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: #C9CCEB;
+    padding: 32px 24px;
+  }
+
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  a {
+    color: var(--color-yellow);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+</style>

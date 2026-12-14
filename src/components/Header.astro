@@ -1,0 +1,151 @@
+---
+import { LANGS, LANG_LABEL, ROUTES, type Dict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={ROUTES[lang]} aria-label={t.brand}>
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="var(--color-yellow)"></circle>
+        <g fill="none" stroke="var(--color-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8"></circle>
+          <path d="M12 8.6l3.2 2.3-1.2 3.8h-4l-1.2-3.8z"></path>
+          <path d="M12 8.6V4.2M15.2 10.9l4.1-1.4M14 14.7l2.5 3.5M10 14.7l-2.5 3.5M8.8 10.9L4.7 9.5"></path>
+        </g>
+      </svg>
+      <span>{t.brand}</span>
+    </a>
+
+    <nav class="nav">
+      <a href="#futbol">{t.navLeagues}</a>
+      <a href="#album">{t.navAlbum}</a>
+      <a href="#premios">{t.navPrizes}</a>
+
+      <div class="langs" role="group" aria-label={t.langLabel}>
+        {LANGS.map((l) => (
+          <a
+            href={ROUTES[l]}
+            class:list={['lang', { 'is-active': l === lang }]}
+            aria-current={l === lang ? 'page' : undefined}
+          >
+            {LANG_LABEL[l]}
+          </a>
+        ))}
+      </div>
+
+      <a class="cta" href="#registro">{t.navCta}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  .header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-white);
+    text-decoration: none;
+    min-height: 44px;
+  }
+
+  .brand span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .nav > a:not(.cta),
+  .cta,
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .nav > a:not(.cta) {
+    color: var(--color-lav);
+  }
+
+  .langs {
+    display: flex;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  .lang {
+    min-width: 44px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--color-white);
+    background: transparent;
+  }
+
+  .lang.is-active {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  .cta {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .cta:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 19, 48, 0.25);
+  }
+
+  .cta {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .site-header :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+</style>

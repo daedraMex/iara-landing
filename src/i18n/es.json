@@ -1,0 +1,178 @@
+{
+  "navLeagues": "Ligas",
+  "navAlbum": "Álbum",
+  "navPrizes": "Premios",
+  "navCta": "Únete",
+  "waPrefix": "+52",
+  "eyebrow": "MUNDIAL FEMENIL · BRASIL 2027",
+  "h1a": "Pronostica.\nColecciona.",
+  "h1b": "Presume.",
+  "lead": "La quiniela gratis del futbol femenil. Arma tu liga con tu grupo de WhatsApp, acierta marcadores y llena tu álbum de estampas ilustradas.",
+  "cta1": "Aparta tu lugar gratis",
+  "cta2": "Ver el álbum",
+  "newSticker": "¡ESTAMPA NUEVA!",
+  "chips": [
+    "Gratis",
+    "Premios en México",
+    "Ligas con tu grupo"
+  ],
+  "marquee": [
+    "64 partidos",
+    "32 selecciones",
+    "24 jun – 25 jul",
+    "Liga femenil de México",
+    "Llena tu álbum"
+  ],
+  "leaguesEyebrow": "ELIGE TU FUTBOL",
+  "leaguesTitle": "Una app, todas tus ligas",
+  "available": "Disponible",
+  "soon": "Próximamente",
+  "albumEyebrow": "ÁLBUM DEL MUNDIAL",
+  "albumTitle": "32 selecciones, 32 estampas",
+  "albumLead": "Cada acierto te acerca a la estampa de la selección que jugó. Colecciónalas todas y presume tu álbum en el grupo.",
+  "albumCta": "Quiero el álbum impreso",
+  "stampHow": [
+    "Marcador exacto",
+    "Racha de 5 días",
+    "Acertaste un 0 – 0",
+    "Acierta su partido",
+    "Acierta su partido",
+    "Acierta su partido"
+  ],
+  "howTitle": "Cómo funciona",
+  "steps": [
+    {
+      "n": "01",
+      "title": "Elige tu futbol",
+      "body": "Mundial, liga femenil de México y más. Regístrate gratis con tu correo."
+    },
+    {
+      "n": "02",
+      "title": "Pronostica",
+      "body": "Llena un grupo en un minuto. Cada pronóstico se cierra cuando empieza el partido."
+    },
+    {
+      "n": "03",
+      "title": "Presume",
+      "body": "Comparte la tabla y tus estampas en tu grupo de WhatsApp con un toque."
+    }
+  ],
+  "ptsTitle": "Así se suman puntos",
+  "ptsLead": "En eliminatorias los puntos valen más, para que la tabla se decida hasta la final en el Maracaná.",
+  "rules": [
+    {
+      "label": "Marcador exacto",
+      "pts": "5 pts"
+    },
+    {
+      "label": "Resultado + diferencia de goles",
+      "pts": "3 pts"
+    },
+    {
+      "label": "Solo ganador o empate",
+      "pts": "2 pts"
+    },
+    {
+      "label": "Octavos a semifinales",
+      "pts": "x1.5"
+    },
+    {
+      "label": "Final y campeona pronosticada",
+      "pts": "x2 · +10"
+    }
+  ],
+  "prizesTitle": "Premios",
+  "prizesNote": "Solo en México · mayores de 18",
+  "grand": "GRAN PREMIO",
+  "shirt": "Playera de tu selección",
+  "shirtBody": "Para quien quede #1 en la tabla general del Mundial.",
+  "prizesCta": "Aparta tu lugar y juega por la playera",
+  "medals": [
+    {
+      "title": "Ojo de halcón",
+      "body": "Para quien acierte más marcadores exactos."
+    },
+    {
+      "title": "Racha",
+      "body": "Premios de nuestras tiendas aliadas por rachas largas."
+    },
+    {
+      "title": "Reina de la jornada",
+      "body": "Para el mejor puntaje de cada jornada."
+    }
+  ],
+  "brandEyebrow": "PARA MARCAS",
+  "brandTitle": "¿Tu marca en cada grupo de WhatsApp?",
+  "brandLead": "Patrocina una jornada, una liga o todo el Mundial. Te mandamos los paquetes y agendamos una llamada de 15 minutos.",
+  "brandCta": "Quiero patrocinar",
+  "regTitle": "Aparta tu lugar",
+  "regLead": "Te avisamos en cuanto abran los pronósticos. Quienes se registren primero entran a la beta.",
+  "emailLabel": "Correo",
+  "emailPh": "tu@correo.com",
+  "waLabel": "WhatsApp (opcional)",
+  "albumWant": "Apártame el álbum impreso (sin pago, solo para saber cuántos imprimir).",
+  "consent": "Acepto recibir avisos de Iara y el aviso de privacidad.",
+  "regNote": "Sin spam: solo te escribimos para avisarte cuándo jugar.",
+  "regBtn": "Apartar mi lugar",
+  "inTitle": "¡Estás dentro!",
+  "inMsg": "Te escribimos cuando abran los pronósticos. Mientras, invita a tu grupo: una liga es más divertida con rivales.",
+  "inShare": "Invitar a mi grupo de WhatsApp",
+  "shareMsg": "Me apunté a Iara, la quiniela gratis del futbol femenil para el Mundial 2027. ¿Armamos nuestra liga?",
+  "inBtn": "Seguir viendo",
+  "regOk": "¡Listo! Te avisamos pronto.",
+  "foot": "Quiniela Iara · Participación gratuita, sin compra necesaria. Iara no está afiliada a la FIFA, a la liga femenil ni a sus clubes.",
+  "rulesLink": "Bases y reglamento",
+  "privacy": "Aviso de privacidad",
+  "metaTitle": "Iara — Quiniela gratis del futbol femenil | Mundial Brasil 2027",
+  "metaDescription": "Pronostica, colecciona y presume. La quiniela gratis del futbol femenil para el Mundial Brasil 2027. Aparta tu lugar y llena tu álbum de estampas ilustradas.",
+  "brand": "IARA",
+  "waPh": "55 1234 5678",
+  "langLabel": "Idioma / Language / Idioma",
+  "teams": [
+    "México",
+    "Argelia",
+    "Brasil",
+    "Japón",
+    "EUA",
+    "N. Zelanda"
+  ],
+  "leagues": [
+    {
+      "name": "Mundial Femenil",
+      "sub": "Brasil 2027",
+      "available": true
+    },
+    {
+      "name": "Liga Femenil",
+      "sub": "México",
+      "available": true
+    },
+    {
+      "name": "NWSL",
+      "sub": "Estados Unidos",
+      "available": false
+    },
+    {
+      "name": "Brasileirão",
+      "sub": "Feminino",
+      "available": false
+    },
+    {
+      "name": "WSL",
+      "sub": "Inglaterra",
+      "available": false
+    }
+  ],
+  "stampAlt": [
+    "Estampa ilustrada: jugadora rematando de volea",
+    "Estampa ilustrada: jugadora regateando",
+    "Estampa ilustrada: portera celebrando"
+  ],
+  "errorNetwork": "No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.",
+  "errorGeneric": "Algo salió mal. Inténtalo de nuevo.",
+  "retry": "Reintentar",
+  "legalPending": "[TEXTO LEGAL PENDIENTE]",
+  "backHome": "Volver al inicio",
+  "lockedMark": "?",
+  "sponsorMailto": "mailto:[TU-CORREO]?subject=Patrocinio%20Iara"
+}

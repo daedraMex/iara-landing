@@ -1,0 +1,178 @@
+{
+  "navLeagues": "Ligas",
+  "navAlbum": "Álbum",
+  "navPrizes": "Premios",
+  "navCta": "Apúntate",
+  "waPrefix": "+34",
+  "eyebrow": "MUNDIAL FEMENINO · BRASIL 2027",
+  "h1a": "Pronostica.\nColecciona.",
+  "h1b": "Presume.",
+  "lead": "La porra gratis del fútbol femenino. Monta tu liga con tu grupo de WhatsApp, acierta resultados y completa tu álbum de cromos ilustrados.",
+  "cta1": "Reserva tu plaza gratis",
+  "cta2": "Ver el álbum",
+  "newSticker": "¡CROMO NUEVO!",
+  "chips": [
+    "Gratis",
+    "Ligas con tu grupo",
+    "Cromos ilustrados"
+  ],
+  "marquee": [
+    "64 partidos",
+    "32 selecciones",
+    "24 jun – 25 jul",
+    "Liga española, próximamente",
+    "Completa tu álbum"
+  ],
+  "leaguesEyebrow": "ELIGE TU FÚTBOL",
+  "leaguesTitle": "Una app, todas tus ligas",
+  "available": "Disponible",
+  "soon": "Próximamente",
+  "albumEyebrow": "ÁLBUM DEL MUNDIAL",
+  "albumTitle": "32 selecciones, 32 cromos",
+  "albumLead": "Cada acierto te acerca al cromo de la selección que jugó. Consíguelos todos y presume de álbum en el grupo.",
+  "albumCta": "Quiero jugar",
+  "stampHow": [
+    "Resultado exacto",
+    "Racha de 5 días",
+    "Acertaste un 0-0",
+    "Acierta su partido",
+    "Acierta su partido",
+    "Acierta su partido"
+  ],
+  "howTitle": "Cómo funciona",
+  "steps": [
+    {
+      "n": "01",
+      "title": "Elige tu fútbol",
+      "body": "El Mundial y más ligas en camino. Apúntate gratis con tu correo."
+    },
+    {
+      "n": "02",
+      "title": "Haz tu porra",
+      "body": "Rellena un grupo en un minuto. Cada pronóstico se cierra cuando empieza el partido."
+    },
+    {
+      "n": "03",
+      "title": "Presume",
+      "body": "Comparte la clasificación y tus cromos en tu grupo de WhatsApp con un toque."
+    }
+  ],
+  "ptsTitle": "Así se suman puntos",
+  "ptsLead": "En eliminatorias los puntos valen más, para que la tabla se decida hasta la final en el Maracaná.",
+  "rules": [
+    {
+      "label": "Resultado exacto",
+      "pts": "5 pts"
+    },
+    {
+      "label": "Ganador + diferencia de goles",
+      "pts": "3 pts"
+    },
+    {
+      "label": "Solo ganador o empate",
+      "pts": "2 pts"
+    },
+    {
+      "label": "Octavos a semifinales",
+      "pts": "x1.5"
+    },
+    {
+      "label": "Final y campeona pronosticada",
+      "pts": "x2 · +10"
+    }
+  ],
+  "prizesTitle": "Premios",
+  "prizesNote": "Premios físicos solo en México",
+  "grand": "GRAN PREMIO (MÉXICO)",
+  "shirt": "Camiseta de tu selección",
+  "shirtBody": "En España juegas por la gloria, las medallas y el álbum.",
+  "prizesCta": "Reserva tu plaza y entra en la porra",
+  "medals": [
+    {
+      "title": "Ojo de halcón",
+      "body": "Para quien acierte más resultados exactos."
+    },
+    {
+      "title": "Racha",
+      "body": "Medallas para las rachas de aciertos más largas."
+    },
+    {
+      "title": "Reina de la jornada",
+      "body": "Para la mejor puntuación de cada jornada."
+    }
+  ],
+  "brandEyebrow": "PARA MARCAS",
+  "brandTitle": "¿Tu marca en cada grupo de WhatsApp?",
+  "brandLead": "Patrocina una jornada, una liga o todo el Mundial. Te enviamos los paquetes y agendamos una llamada de 15 minutos.",
+  "brandCta": "Quiero patrocinar",
+  "regTitle": "Reserva tu plaza",
+  "regLead": "Te avisamos en cuanto se abran los pronósticos. Quienes se apunten primero entran en la beta.",
+  "emailLabel": "Correo",
+  "emailPh": "tu@correo.es",
+  "waLabel": "WhatsApp (opcional)",
+  "albumWant": "Me interesa el álbum impreso si llega a España (sin pago, solo para saber cuántos imprimir).",
+  "consent": "Acepto recibir avisos de Iara y la política de privacidad.",
+  "regNote": "Sin spam: solo te escribimos para avisarte de cuándo jugar.",
+  "regBtn": "Reservar mi plaza",
+  "inTitle": "¡Ya estás dentro!",
+  "inMsg": "Te escribimos cuando se abran los pronósticos. Mientras, invita a tu grupo: una porra es más divertida con rivales.",
+  "inShare": "Invitar a mi grupo de WhatsApp",
+  "shareMsg": "Me he apuntado a Iara, la porra gratis del fútbol femenino para el Mundial 2027. ¿Montamos nuestra liga?",
+  "inBtn": "Seguir mirando",
+  "regOk": "¡Listo! Te avisamos pronto.",
+  "foot": "Porra Iara · Participación gratuita, sin compra necesaria. Iara no está afiliada a la FIFA, a ninguna liga ni a sus clubes.",
+  "rulesLink": "Bases y reglamento",
+  "privacy": "Política de privacidad",
+  "metaTitle": "Iara — Porra gratis del fútbol femenino | Mundial Brasil 2027",
+  "metaDescription": "Pronostica, colecciona y presume. La porra gratis del fútbol femenino para el Mundial Brasil 2027. Reserva tu plaza y completa tu álbum de cromos ilustrados.",
+  "brand": "IARA",
+  "waPh": "55 1234 5678",
+  "langLabel": "Idioma / Language / Idioma",
+  "teams": [
+    "México",
+    "Argelia",
+    "Brasil",
+    "Japón",
+    "EE. UU.",
+    "N. Zelanda"
+  ],
+  "leagues": [
+    {
+      "name": "Mundial Femenino",
+      "sub": "Brasil 2027",
+      "available": true
+    },
+    {
+      "name": "Liga Femenil",
+      "sub": "México",
+      "available": true
+    },
+    {
+      "name": "NWSL",
+      "sub": "Estados Unidos",
+      "available": false
+    },
+    {
+      "name": "Brasileirão",
+      "sub": "Feminino",
+      "available": false
+    },
+    {
+      "name": "WSL",
+      "sub": "Inglaterra",
+      "available": false
+    }
+  ],
+  "stampAlt": [
+    "Estampa ilustrada: jugadora rematando de volea",
+    "Estampa ilustrada: jugadora regateando",
+    "Estampa ilustrada: portera celebrando"
+  ],
+  "errorNetwork": "No hemos podido conectarnos. Revisa tu conexión e inténtalo de nuevo.",
+  "errorGeneric": "Algo ha salido mal. Inténtalo de nuevo.",
+  "retry": "Reintentar",
+  "legalPending": "[TEXTO LEGAL PENDIENTE]",
+  "backHome": "Volver al inicio",
+  "lockedMark": "?",
+  "sponsorMailto": "mailto:[TU-CORREO]?subject=Patrocinio%20Iara"
+}

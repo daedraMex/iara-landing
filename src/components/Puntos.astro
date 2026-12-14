@@ -1,0 +1,112 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="puntos" class="puntos">
+  <div class="copy">
+    <h2>{t.ptsTitle}</h2>
+    <p class="lead">{t.ptsLead}</p>
+  </div>
+
+  <div class="rules">
+    {t.rules.map((rule) => (
+      <div class="rule reveal">
+        <span class="label">{rule.label}</span>
+        <span class="pts">{rule.pts}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .puntos {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 88px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+
+  .copy {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .rules {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: var(--color-white);
+    border-radius: 20px;
+    padding: 16px 22px;
+    box-shadow: 0 4px 14px rgba(18, 19, 48, 0.07);
+  }
+
+  .label {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .pts {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--color-blue);
+    white-space: nowrap;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: iaUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+
+  @keyframes iaUp {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+</style>

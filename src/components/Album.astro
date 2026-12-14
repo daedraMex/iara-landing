@@ -1,0 +1,130 @@
+---
+import volea from '../assets/estampas/volea.svg';
+import portera from '../assets/estampas/portera.svg';
+import regate from '../assets/estampas/regate.svg';
+import Estampa from './Estampa.astro';
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+
+const stamps = [
+  { name: t.teams[0], how: t.stampHow[0], image: volea.src, alt: t.stampAlt[0], locked: false, bg: '#3B8456', rot: '-3deg', border: '0' },
+  { name: t.teams[1], how: t.stampHow[1], image: regate.src, alt: t.stampAlt[1], locked: false, bg: '#E9DFC3', rot: '2deg', border: '0' },
+  { name: t.teams[2], how: t.stampHow[2], image: portera.src, alt: t.stampAlt[2], locked: false, bg: '#FFD400', rot: '-1.5deg', border: '0' },
+  { name: t.teams[3], how: t.stampHow[3], image: '', alt: '', locked: true, bg: '#E3E6FF', rot: '1.5deg', border: '2px dashed #9DA2D6' },
+  { name: t.teams[4], how: t.stampHow[4], image: '', alt: '', locked: true, bg: '#E3E6FF', rot: '-2deg', border: '2px dashed #9DA2D6' },
+  { name: t.teams[5], how: t.stampHow[5], image: '', alt: '', locked: true, bg: '#E3E6FF', rot: '2.5deg', border: '2px dashed #9DA2D6' },
+];
+---
+
+<section id="album" class="album">
+  <div class="head">
+    <div class="title-col">
+      <p class="eyebrow">{t.albumEyebrow}</p>
+      <h2>{t.albumTitle}</h2>
+    </div>
+    <p class="lead">{t.albumLead}</p>
+  </div>
+
+  <div class="grid">
+    {stamps.map((s) => (
+      <Estampa
+        name={s.name}
+        how={s.how}
+        image={s.image}
+        alt={s.alt}
+        locked={s.locked}
+        bg={s.bg}
+        rot={s.rot}
+        border={s.border}
+        lockedMark={t.lockedMark}
+      />
+    ))}
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta" href="#registro">{t.albumCta}</a>
+  </div>
+</section>
+
+<style>
+  .album {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 56px 24px 88px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .title-col {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-pink);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .lead {
+    flex: 1 1 340px;
+    min-width: 0;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+  }
+
+  .cta-wrap {
+    margin-top: 36px;
+    text-align: center;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    background: var(--color-blue);
+    color: var(--color-white);
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 17px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 19, 48, 0.25);
+  }
+</style>

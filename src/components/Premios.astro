@@ -1,0 +1,175 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="premios" class="premios">
+  <div class="inner">
+    <div class="head">
+      <h2>{t.prizesTitle}</h2>
+      <p class="note">{t.prizesNote}</p>
+    </div>
+
+    <div class="grid">
+      <article class="grand reveal">
+        <p class="label">{t.grand}</p>
+        <h3>{t.shirt}</h3>
+        <p class="body">{t.shirtBody}</p>
+      </article>
+
+      {t.medals.map((medal) => (
+        <article class="medal reveal">
+          <h3>{medal.title}</h3>
+          <p class="body">{medal.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="cta-wrap">
+      <a class="cta" href="#registro">{t.prizesCta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .premios {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding: 88px 24px;
+  }
+
+  .inner {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 56px;
+    font-weight: 700;
+  }
+
+  .note {
+    margin: 0;
+    font-weight: 800;
+    font-size: 15px;
+    background: var(--color-ink);
+    color: var(--color-yellow);
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .grand {
+    background: var(--color-blue);
+    color: var(--color-white);
+    border-radius: 28px;
+    padding: 28px;
+  }
+
+  .grand .label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-yellow);
+  }
+
+  .grand h3 {
+    margin: 10px 0 8px;
+    font-size: 32px;
+  }
+
+  .grand .body {
+    margin: 0;
+    color: var(--color-lav);
+    line-height: 1.55;
+  }
+
+  .medal {
+    background: var(--color-white);
+    border-radius: 28px;
+    padding: 28px;
+  }
+
+  .medal h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+
+  .medal .body {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .cta-wrap {
+    margin-top: 36px;
+    text-align: center;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    background: var(--color-ink);
+    color: var(--color-yellow);
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 17px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 19, 48, 0.25);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: iaUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+
+  @keyframes iaUp {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+</style>
