@@ -1,0 +1,798 @@
+---
+import portera from '../assets/estampas/portera.svg';
+import type { Dict, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict;
+}
+
+const { lang, t } = Astro.props;
+const words = t.inTitle.trim().split(/\s+/);
+const inB = words.pop() ?? '';
+const inA = words.join(' ');
+---
+
+<section id="registro" class="registro">
+  <div class="card">
+    <div class="intro">
+      <div class="stamp-pop">
+        <img
+          src={portera.src}
+          width="400"
+          height="400"
+          alt={t.stampAlt[2]}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="copy">
+        <h2>{t.regTitle}</h2>
+        <p>{t.regLead}</p>
+      </div>
+    </div>
+
+    <form
+      class="form"
+      id="registro-form"
+      novalidate
+      data-lang={lang}
+      data-wa-prefix={t.waPrefix}
+      data-error-network={t.errorNetwork}
+      data-error-generic={t.errorGeneric}
+    >
+      <label for="correo">{t.emailLabel}</label>
+      <input
+        id="correo"
+        name="email"
+        type="email"
+        required
+        maxlength="254"
+        autocomplete="email"
+        placeholder={t.emailPh}
+      />
+
+      <label for="whats">{t.waLabel}</label>
+      <div class="wa-row">
+        <span class="wa-prefix">{t.waPrefix}</span>
+        <input
+          id="whats"
+          name="whatsapp"
+          type="tel"
+          inputmode="tel"
+          maxlength="25"
+          autocomplete="tel"
+          placeholder={t.waPh}
+        />
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="quiere-album" name="quiere_album" />
+        <span>{t.albumWant}</span>
+      </label>
+
+      <label class="check consent">
+        <input type="checkbox" id="acepta-avisos" name="acepta_avisos" required />
+        <span>{t.consent}</span>
+      </label>
+
+      <div class="trap" aria-hidden="true">
+        <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button class="submit" id="registro-submit" type="submit">{t.regBtn}</button>
+      <p class="note">{t.regNote}</p>
+
+      <div class="error" id="registro-error" role="alert" hidden>
+        <p class="error-msg" id="registro-error-msg"></p>
+        <button class="retry" id="registro-retry" type="button">{t.retry}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div
+  class="ia-modal"
+  id="registro-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.inTitle}
+  hidden
+>
+  <div class="ia-confetti" id="registro-confetti" aria-hidden="true"></div>
+  <div class="ia-modal-content">
+    <h2 class="ia-modal-title">{inA} <span>{inB}</span></h2>
+    <div class="ia-modal-email">
+      <span class="email" id="registro-email"></span>
+      <span class="msg">{t.inMsg}</span>
+    </div>
+    <a
+      class="ia-share"
+      id="registro-share"
+      href={`https://wa.me/?text=${encodeURIComponent(t.shareMsg)}`}
+      data-share-msg={t.shareMsg}
+      target="_blank"
+      rel="noopener"
+    >{t.inShare}</a>
+    <button class="ia-modal-btn" id="registro-close" type="button">{t.inBtn}</button>
+  </div>
+</div>
+
+<style>
+  .registro {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 88px 24px;
+  }
+
+  .card {
+    background: var(--color-white);
+    border-radius: 32px;
+    padding: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    box-shadow: 0 16px 40px rgba(18, 19, 48, 0.1);
+  }
+
+  .intro {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .stamp-pop {
+    --r: -6deg;
+    width: 124px;
+    flex: 0 0 124px;
+    background: var(--color-white);
+    padding: 7px 7px 10px;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(18, 19, 48, 0.22);
+    animation: iaPulse 2.6s ease-in-out infinite;
+  }
+
+  .stamp-pop img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .copy {
+    min-width: 0;
+  }
+
+  .copy h2 {
+    margin: 0 0 10px;
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .copy p {
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+
+  .form {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  input[type='email'],
+  input[type='tel'] {
+    width: 100%;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    padding: 15px 18px;
+    color: var(--color-ink);
+    font-size: 16px;
+    font-family: inherit;
+  }
+
+  input[type='email']::placeholder,
+  input[type='tel']::placeholder {
+    color: #7C80A6;
+  }
+
+  .wa-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .wa-prefix {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--color-lav);
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  .wa-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 44px;
+    padding: 4px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .check.consent {
+    color: var(--color-muted);
+  }
+
+  .check input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--color-blue);
+    flex: 0 0 auto;
+  }
+
+  .submit {
+    background: var(--color-blue);
+    color: var(--color-white);
+    border: 0;
+    border-radius: 999px;
+    padding: 17px 26px;
+    font-weight: 800;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .submit:hover:not(:disabled) {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 19, 48, 0.25);
+  }
+
+  .submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .trap {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FFF0F4;
+    border: 2px solid var(--color-pink);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+
+  .error-msg {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .retry {
+    background: var(--color-ink);
+    color: var(--color-white);
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  @keyframes iaPulse {
+    0%,
+    100% {
+      transform: rotate(var(--r, 0deg)) scale(1);
+    }
+    50% {
+      transform: rotate(var(--r, 0deg)) scale(1.06);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp-pop {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .card {
+      padding: 28px 22px;
+    }
+
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .stamp-pop {
+      width: 104px;
+      flex-basis: 104px;
+    }
+
+    .copy h2 {
+      font-size: 38px;
+    }
+  }
+</style>
+
+<style is:global>
+  .ia-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 19, 48, 0.9);
+    overflow: hidden;
+    animation: iaDim 0.35s ease both;
+  }
+
+  .ia-confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ia-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 24px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .ia-modal-title {
+    margin: 0;
+    font-size: clamp(54px, 11vw, 104px);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-white);
+    animation: iaPopIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.15s both;
+  }
+
+  .ia-modal-title span {
+    color: var(--color-yellow);
+  }
+
+  .ia-modal-email {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    padding: 14px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 100%;
+    animation: iaLate 0.6s ease 0.7s both;
+  }
+
+  .ia-modal-email .email {
+    font-weight: 800;
+    color: var(--color-yellow);
+    overflow-wrap: anywhere;
+  }
+
+  .ia-modal-email .msg {
+    color: var(--color-lav);
+    font-size: 15px;
+  }
+
+  .ia-share,
+  .ia-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    animation: iaLate 0.6s ease 0.7s both;
+  }
+
+  .ia-share {
+    background: var(--color-green);
+    color: var(--color-white);
+    padding: 16px 26px;
+    font-size: 17px;
+  }
+
+  .ia-modal-btn {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    border: 0;
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+
+  .ia-modal :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+
+  .ia-shot {
+    position: absolute;
+    bottom: -20px;
+    animation: iaShot var(--t) cubic-bezier(0.2, 0.75, 0.35, 1) both,
+      iaFade2 var(--t) linear both;
+  }
+
+  .ia-flut {
+    display: block;
+    animation: iaFlut 0.9s linear infinite;
+  }
+
+  @keyframes iaDim {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes iaLate {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes iaPopIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3) rotate(-6deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.12) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes iaShot {
+    0% {
+      transform: translate(0, 0);
+    }
+    35% {
+      transform: translate(var(--dx), var(--up));
+    }
+    100% {
+      transform: translate(calc(var(--dx) * 1.4), var(--fall));
+    }
+  }
+
+  @keyframes iaFlut {
+    0% {
+      transform: rotate3d(1, 0.3, 0.2, 0deg);
+    }
+    100% {
+      transform: rotate3d(1, 0.3, 0.2, 720deg);
+    }
+  }
+
+  @keyframes iaFade2 {
+    0%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ia-modal,
+    .ia-modal-title,
+    .ia-modal-email,
+    .ia-share,
+    .ia-modal-btn,
+    .ia-shot,
+    .ia-flut {
+      animation: none;
+    }
+
+    .ia-shot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
+  const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  const form = document.getElementById('registro-form');
+  if (form) {
+    const emailInput = document.getElementById('correo');
+    const waInput = document.getElementById('whats');
+    const albumInput = document.getElementById('quiere-album');
+    const consentInput = document.getElementById('acepta-avisos');
+    const honeyInput = document.getElementById('empresa');
+    const submitBtn = document.getElementById('registro-submit');
+    const errorBox = document.getElementById('registro-error');
+    const errorMsg = document.getElementById('registro-error-msg');
+    const retryBtn = document.getElementById('registro-retry');
+    const modal = document.getElementById('registro-modal');
+    const confetti = document.getElementById('registro-confetti');
+    const modalEmail = document.getElementById('registro-email');
+    const modalClose = document.getElementById('registro-close');
+    const shareLink = document.getElementById('registro-share');
+
+    function showError(message) {
+      errorMsg.textContent = message || '';
+      errorBox.hidden = false;
+    }
+
+    function hideError() {
+      errorBox.hidden = true;
+      errorMsg.textContent = '';
+    }
+
+    function cheer() {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ac = new AC();
+        const now = ac.currentTime;
+        const out = ac.createGain();
+        out.gain.value = 0.5;
+        out.connect(ac.destination);
+        const noise = (at, dur, freq, vol) => {
+          const len = Math.floor(ac.sampleRate * dur);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+          const src = ac.createBufferSource();
+          const f = ac.createBiquadFilter();
+          const g = ac.createGain();
+          src.buffer = buf;
+          f.type = 'bandpass';
+          f.frequency.value = freq;
+          f.Q.value = 0.8;
+          g.gain.value = vol;
+          src.connect(f);
+          f.connect(g);
+          g.connect(out);
+          src.start(at);
+        };
+        const tone = (at, f0, dur, vol) => {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f0, at);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(vol, at + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          o.connect(g);
+          g.connect(out);
+          o.start(at);
+          o.stop(at + dur + 0.05);
+        };
+        noise(now, 0.25, 900, 1.2);
+        noise(now + 0.06, 0.2, 1400, 0.9);
+        noise(now + 0.35, 0.25, 1100, 0.8);
+        for (let k = 0; k < 14; k++) noise(now + 0.3 + k * 0.07, 0.05, 3500 + (k % 4) * 600, 0.25);
+        const whistle = (at, dur) => {
+          const o = ac.createOscillator();
+          const lfo = ac.createOscillator();
+          const depth = ac.createGain();
+          const g = ac.createGain();
+          const f = ac.createBiquadFilter();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(2900, at);
+          lfo.type = 'sine';
+          lfo.frequency.value = 34;
+          depth.gain.value = 220;
+          lfo.connect(depth);
+          depth.connect(o.frequency);
+          f.type = 'highpass';
+          f.frequency.value = 1500;
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(0.28, at + 0.015);
+          g.gain.setValueAtTime(0.28, at + dur - 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          o.connect(f);
+          f.connect(g);
+          g.connect(out);
+          o.start(at);
+          lfo.start(at);
+          o.stop(at + dur + 0.05);
+          lfo.stop(at + dur + 0.05);
+          noise(at, dur, 3000, 0.12);
+        };
+        whistle(now + 0.2, 0.16);
+        whistle(now + 0.45, 0.16);
+        whistle(now + 0.7, 0.75);
+        tone(now, 330, 0.2, 0.18);
+        setTimeout(() => {
+          try {
+            ac.close();
+          } catch (e) {}
+        }, 3000);
+      } catch (e) {}
+    }
+
+    function buildConfetti() {
+      if (!confetti) return;
+      confetti.innerHTML = '';
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#FFDF00', '#00A651', '#D81B60', '#2B2BD9', '#FFFFFF', '#FF9F1C'];
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 140; i++) {
+        const left = i % 2 === 0;
+        const spread = 8 + ((i * 37) % 62);
+        const shot = document.createElement('span');
+        shot.className = 'ia-shot';
+        shot.style.left = left ? '-10px' : 'calc(100% + 10px)';
+        shot.style.setProperty('--dx', (left ? spread : -spread) + 'vw');
+        shot.style.setProperty('--up', '-' + (55 + ((i * 53) % 40)) + 'vh');
+        shot.style.setProperty('--fall', 15 + ((i * 29) % 30) + 'vh');
+        shot.style.setProperty('--t', (2.4 + ((i * 17) % 14) / 10).toFixed(1) + 's');
+        shot.style.animationDelay =
+          (((i * 13) % 9) * 0.03 + (i % 3 === 0 ? 0.35 : 0)).toFixed(2) + 's';
+        const flut = document.createElement('span');
+        flut.className = 'ia-flut';
+        flut.style.width = 7 + (i % 4) * 2 + 'px';
+        flut.style.height = (i % 3 === 0 ? 7 : 13 + (i % 3)) + 'px';
+        flut.style.background = colors[i % 6];
+        flut.style.borderRadius = i % 6 === 0 ? '50%' : '2px';
+        flut.style.animationDuration = (0.6 + ((i * 7) % 8) / 10).toFixed(1) + 's';
+        shot.appendChild(flut);
+        frag.appendChild(shot);
+      }
+      confetti.appendChild(frag);
+    }
+
+    function showSuccess(email) {
+      if (modalEmail) modalEmail.textContent = email;
+      if (shareLink) {
+        const msg = shareLink.getAttribute('data-share-msg') || '';
+        const url = location.href.split('#')[0];
+        shareLink.href = 'https://wa.me/?text=' + encodeURIComponent(msg + (url ? ' ' + url : ''));
+      }
+      buildConfetti();
+      if (modal) modal.hidden = false;
+      if (modalClose) modalClose.focus();
+      cheer();
+    }
+
+    function closeModal() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (confetti) confetti.innerHTML = '';
+      if (submitBtn) submitBtn.focus();
+    }
+
+    async function sendRequest(payload) {
+      hideError();
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/registros`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok || res.status === 409) {
+          showSuccess(payload.email);
+          return;
+        }
+        showError(form.dataset.errorGeneric);
+      } catch (err) {
+        showError(form.dataset.errorNetwork);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
+      if (honeyInput && honeyInput.value) {
+        showSuccess(email);
+        return;
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const waNumber = (waInput && waInput.value ? waInput.value : '').trim();
+      const prefix = form.dataset.waPrefix || '';
+      const whatsapp = waNumber ? `${prefix} ${waNumber}`.trim() : null;
+      const params = new URLSearchParams(location.search);
+      const rawOrigin = params.get('utm_source') || document.referrer || '';
+      const origen = rawOrigin ? rawOrigin.slice(0, 200) : null;
+      const payload = {
+        email,
+        whatsapp,
+        quiere_album: !!(albumInput && albumInput.checked),
+        acepta_avisos: !!(consentInput && consentInput.checked),
+        idioma: form.dataset.lang,
+        origen,
+      };
+      sendRequest(payload);
+    }
+
+    form.addEventListener('submit', handleSubmit);
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        form.requestSubmit();
+      });
+    }
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+  }
+</script>

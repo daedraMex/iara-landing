@@ -1,0 +1,58 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const items = [...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {items.map((item) => (
+      <span>{item} ✦</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    background: var(--color-pink);
+    color: var(--color-yellow);
+    overflow: hidden;
+    padding: 16px 0;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: iaMarquee 26s linear infinite;
+  }
+
+  span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0 24px;
+  }
+
+  @keyframes iaMarquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

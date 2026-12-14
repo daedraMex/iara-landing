@@ -1,0 +1,18 @@
+:root {
+  --color-bg: #F2F4FF;
+  --color-ink: #121330;
+  --color-muted: #4A4D6B;
+  --color-blue: #2B2BD9;
+  --color-yellow: #FFDF00;
+  --color-pink: #D81B60;
+  --color-green: #00A651;
+  --color-lav: #DCDDFF;
+
+  --color-white: #FFFFFF;
+  --color-border: #D3D7F5;
+  --color-navy: #0B0B6E;
+  --color-locked: #9DA2D6;
+
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Oswald', system-ui, sans-serif;
+}

@@ -1,0 +1,52 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Ligas from '../components/Ligas.astro';
+import Album from '../components/Album.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Puntos from '../components/Puntos.astro';
+import Premios from '../components/Premios.astro';
+import Marcas from '../components/Marcas.astro';
+import Registro from '../components/Registro.astro';
+import Footer from '../components/Footer.astro';
+import { HREFLANG, ROUTES, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const site = Astro.site ?? new URL('https://iara.example');
+const alternates = [
+  ...Object.entries(HREFLANG).map(([l, hreflang]) => ({
+    hreflang,
+    href: new URL(ROUTES[l as Lang], site).href,
+  })),
+  { hreflang: 'x-default', href: new URL('/', site).href },
+];
+---
+
+<Base
+  lang={lang}
+  title={tr.metaTitle}
+  description={tr.metaDescription}
+  canonicalPath={ROUTES[lang]}
+  alternates={alternates}
+>
+  <Header lang={lang} t={tr} />
+  <main>
+    <Hero t={tr} />
+    <Marquee t={tr} />
+    <Ligas t={tr} />
+    <Album t={tr} />
+    <ComoFunciona t={tr} />
+    <Puntos t={tr} />
+    <Premios t={tr} />
+    <Marcas t={tr} />
+    <Registro lang={lang} t={tr} />
+  </main>
+  <Footer lang={lang} t={tr} />
+</Base>

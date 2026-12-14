@@ -1,0 +1,105 @@
+---
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import oswald700Latin from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
+import { HTML_LANG, OG_LOCALE, t, type Lang } from '../i18n';
+
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternates?: Alternate[];
+}
+
+const { lang, title, description, canonicalPath, alternates = [] } = Astro.props;
+const tr = t(lang);
+const site = Astro.site ?? new URL('https://iara.example');
+const canonical = new URL(canonicalPath, site).href;
+const ogImage = new URL('/og.png', site).href;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    <link rel="preload" href={oswald700Latin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#2B2BD9" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={tr.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a:hover {
+    opacity: 0.9;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+</style>

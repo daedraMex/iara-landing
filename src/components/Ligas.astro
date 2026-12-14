@@ -1,0 +1,164 @@
+---
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="futbol" class="ligas">
+  <p class="eyebrow">{t.leaguesEyebrow}</p>
+  <h2>{t.leaguesTitle}</h2>
+
+  <div class="grid">
+    {t.leagues.map((league, i) => (
+      <article class:list={['card', `c${i}`, 'reveal']}>
+        <span class="tag">{league.available ? t.available : t.soon}</span>
+        <h3>{league.name}</h3>
+        <p class="sub">{league.sub}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ligas {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 88px 24px 40px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-pink);
+  }
+
+  h2 {
+    margin: 0 0 32px;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 24px;
+    padding: 22px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .c0 {
+    background: var(--color-blue);
+    color: var(--color-white);
+    box-shadow: 0 14px 28px rgba(18, 19, 48, 0.22);
+    border: 4px solid var(--color-white);
+  }
+  .c0 .tag,
+  .c1 .tag {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  .c1 {
+    background: var(--color-green);
+    color: var(--color-white);
+    box-shadow: 0 14px 28px rgba(18, 19, 48, 0.22);
+    border: 4px solid var(--color-white);
+  }
+
+  .c2 {
+    background: var(--color-pink);
+    color: var(--color-white);
+    box-shadow: none;
+    border: 0;
+  }
+  .c2 .tag {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-ink);
+  }
+
+  .c3 {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    box-shadow: none;
+    border: 0;
+  }
+  .c3 .tag {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .c4 {
+    background: var(--color-lav);
+    color: var(--color-navy);
+    box-shadow: none;
+    border: 0;
+  }
+  .c4 .tag {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: iaUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+
+  @keyframes iaUp {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+</style>

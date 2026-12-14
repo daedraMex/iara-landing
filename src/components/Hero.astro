@@ -1,0 +1,380 @@
+---
+import volea from '../assets/estampas/volea.svg';
+import portera from '../assets/estampas/portera.svg';
+import regate from '../assets/estampas/regate.svg';
+import type { Dict } from '../i18n';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow rise">{t.eyebrow}</p>
+      <h1 class="rise d1">{t.h1a}<span class="h1b">{t.h1b}</span></h1>
+      <p class="lead rise d2">{t.lead}</p>
+
+      <div class="actions rise d3">
+        <a class="btn primary" href="#registro">{t.cta1}</a>
+        <a class="btn ghost" href="#album">{t.cta2}</a>
+      </div>
+
+      <div class="chips rise d4">
+        {t.chips.map((chip) => (
+          <span class="chip">
+            <span class="dot" aria-hidden="true"></span>{chip}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-frame">
+        <svg class="burst" aria-hidden="true" viewBox="0 0 200 200">
+          <polygon fill="var(--color-yellow)" points="100,0 112,30 140,10 141,42 175,35 163,65 198,75 172,95 198,118 165,128 178,160 145,155 142,190 115,170 100,200 85,170 58,190 55,155 22,160 35,128 2,118 28,95 2,75 37,65 25,35 59,42 60,10 88,30"></polygon>
+        </svg>
+
+        <div class="stamp-card c1 float">
+          <img
+            src={volea.src}
+            width="400"
+            height="400"
+            alt={t.stampAlt[0]}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <p>{t.teams[0]}</p>
+        </div>
+
+        <div class="stamp-card c2 float f2">
+          <img
+            src={portera.src}
+            width="400"
+            height="400"
+            alt={t.stampAlt[2]}
+            loading="eager"
+            decoding="async"
+          />
+          <p>{t.teams[2]}</p>
+        </div>
+
+        <div class="stamp-card c3 float f3">
+          <img
+            src={regate.src}
+            width="400"
+            height="400"
+            alt={t.stampAlt[1]}
+            loading="eager"
+            decoding="async"
+          />
+          <p>{t.teams[1]}</p>
+        </div>
+
+        <div class="new-sticker pulse">{t.newSticker}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-blue);
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-copy {
+    flex: 999 1 480px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 16px;
+    display: inline-block;
+    background: var(--color-pink);
+    color: var(--color-white);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(52px, 12vw, 84px);
+    line-height: 0.95;
+    font-weight: 700;
+    white-space: pre-line;
+  }
+
+  .h1b {
+    color: var(--color-yellow);
+    display: block;
+  }
+
+  .lead {
+    margin: 24px 0 0;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--color-lav);
+    max-width: 520px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-size: 17px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 19, 48, 0.25);
+  }
+
+  .primary {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    font-weight: 800;
+  }
+
+  .ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    flex: 0 0 auto;
+  }
+
+  .hero-art {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .art-frame {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .burst {
+    position: absolute;
+    inset: 4%;
+    width: 92%;
+    height: 92%;
+    animation: iaSpin 40s linear infinite;
+  }
+
+  .stamp-card {
+    position: absolute;
+    background: var(--color-white);
+    padding: 8px 8px 12px;
+    border-radius: 18px;
+    box-shadow: 0 14px 28px rgba(18, 19, 48, 0.3);
+  }
+
+  .stamp-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+
+  .stamp-card p {
+    margin: 8px 4px 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--color-ink);
+    line-height: 1.15;
+  }
+
+  .c1 {
+    --r: 8deg;
+    left: 2%;
+    top: 22%;
+    width: 42%;
+  }
+
+  .c2 {
+    --r: -6deg;
+    left: 44%;
+    top: 4%;
+    width: 46%;
+  }
+
+  .c3 {
+    --r: -12deg;
+    left: 50%;
+    top: 56%;
+    width: 38%;
+  }
+
+  .c3 p {
+    font-size: 18px;
+  }
+
+  .float {
+    animation: iaFloat 5s ease-in-out infinite;
+  }
+
+  .f2 {
+    animation-delay: -1.6s;
+    animation-duration: 6s;
+  }
+
+  .f3 {
+    animation-delay: -3.1s;
+    animation-duration: 5.5s;
+  }
+
+  .new-sticker {
+    --r: 8deg;
+    position: absolute;
+    left: 6%;
+    top: 4%;
+    background: var(--color-pink);
+    color: var(--color-white);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  .pulse {
+    animation: iaPulse 2.6s ease-in-out infinite;
+  }
+
+  .rise {
+    animation: iaRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .d1 {
+    animation-delay: 0.12s;
+  }
+
+  .d2 {
+    animation-delay: 0.24s;
+  }
+
+  .d3 {
+    animation-delay: 0.36s;
+  }
+
+  .d4 {
+    animation-delay: 0.48s;
+  }
+
+  @keyframes iaRise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes iaFloat {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 2deg));
+    }
+  }
+
+  @keyframes iaSpin {
+    from {
+      transform: rotate(0);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes iaPulse {
+    0%,
+    100% {
+      transform: rotate(var(--r, 0deg)) scale(1);
+    }
+    50% {
+      transform: rotate(var(--r, 0deg)) scale(1.06);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .float,
+    .burst,
+    .pulse {
+      animation: none;
+    }
+  }
+
+  .hero :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+</style>
