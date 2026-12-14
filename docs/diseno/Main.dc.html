@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quiniela Iara – Landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a:hover{opacity:.9}
+h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2px}
+input::placeholder{color:#7C80A6}
+@keyframes iaRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes iaFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 2deg))}}
+@keyframes iaSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes iaMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes iaStamp{from{opacity:0;transform:translateY(48px) rotate(-16deg) scale(.8)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes iaUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes iaPop{0%,100%{transform:rotate(var(--r,0deg)) scale(1)}50%{transform:rotate(var(--r,0deg)) scale(1.06)}}
+.ia-rise{animation:iaRise .8s cubic-bezier(.2,.8,.2,1) both}
+.ia-d1{animation-delay:.12s}.ia-d2{animation-delay:.24s}.ia-d3{animation-delay:.36s}.ia-d4{animation-delay:.48s}
+.ia-float{animation:iaFloat 5s ease-in-out infinite}
+.ia-f2{animation-delay:-1.6s;animation-duration:6s}.ia-f3{animation-delay:-3.1s;animation-duration:5.5s}
+.ia-burst{animation:iaSpin 40s linear infinite}
+.ia-track{display:flex;width:max-content;animation:iaMarquee 26s linear infinite}
+.ia-sticker{transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease}
+.ia-sticker:hover{transform:translateY(-8px) rotate(0deg) scale(1.03);box-shadow:0 18px 32px rgba(18,19,48,.28)}
+.ia-pop{animation:iaPop 2.6s ease-in-out infinite}
+.ia-btn{transition:transform .15s ease,box-shadow .15s ease}
+.ia-btn:hover{opacity:1;transform:translateY(-2px);box-shadow:0 8px 18px rgba(18,19,48,.25)}
+@supports (animation-timeline: view()){
+.ia-sticker{animation:iaStamp linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.ia-reveal{animation:iaUp linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+}
+@media (prefers-reduced-motion: reduce){
+.ia-rise,.ia-float,.ia-burst,.ia-track,.ia-sticker,.ia-reveal,.ia-pop{animation:none}
+}
+@keyframes iaDim{from{opacity:0}to{opacity:1}}
+@keyframes iaShot{0%{transform:translate(0,0)}35%{transform:translate(var(--dx),var(--up))}100%{transform:translate(calc(var(--dx) * 1.4),var(--fall))}}
+@keyframes iaFlut{0%{transform:rotate3d(1,.3,.2,0deg)}100%{transform:rotate3d(1,.3,.2,720deg)}}
+@keyframes iaFade2{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes iaPop{0%{opacity:0;transform:scale(.3) rotate(-6deg)}60%{opacity:1;transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:none}}
+.ia-shot{position:absolute;bottom:-20px;animation:iaShot var(--t) cubic-bezier(.2,.75,.35,1) both,iaFade2 var(--t) linear both}.ia-flut{display:block;animation:iaFlut .9s linear infinite}
+.ia-pop2{animation:iaPop .7s cubic-bezier(.2,.9,.3,1.3) .15s both}.ia-late{animation:iaRise .6s ease .7s both}
+@media (prefers-reduced-motion: reduce){.ia-shot,.ia-flut,.ia-pop2,.ia-late{animation:none}.ia-shot{display:none}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: {{c.ink}}; background: {{c.bg}}; min-height: 100vh">
+
+<header style="background: {{c.blue}}; color: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="{{c.yellow}}"></circle><g fill="none" stroke="{{c.ink}}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8.6l3.2 2.3-1.2 3.8h-4l-1.2-3.8z"></path><path d="M12 8.6V4.2M15.2 10.9l4.1-1.4M14 14.7l2.5 3.5M10 14.7l-2.5 3.5M8.8 10.9L4.7 9.5"></path></g></svg>
+<span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 1px">IARA</span>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 15px; font-weight: 600">
+<a href="#futbol" style="color: #DCDDFF; text-decoration: none">{{t.navLeagues}}</a>
+<a href="#album" style="color: #DCDDFF; text-decoration: none">{{t.navAlbum}}</a>
+<a href="#premios" style="color: #DCDDFF; text-decoration: none">{{t.navPrizes}}</a>
+<div role="group" aria-label="Idioma / Language / Idioma" style="display: flex; gap: 2px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 4px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; font-weight: 700; font-size: 13px; font-family: inherit; cursor: pointer; background: {{l.bg}}; color: {{l.fg}}">{{l.code}}</button>
+</sc-for>
+</div>
+<a class="ia-btn" href="#registro" style="color: {{c.ink}}; background: {{c.yellow}}; padding: 11px 22px; border-radius: 999px; font-weight: 800; text-decoration: none">{{t.navCta}}</a>
+</nav>
+</div>
+</header>
+
+<section style="background: {{c.blue}}; color: #FFFFFF; position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 40px 24px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 999 1 480px; min-width: 0">
+<p class="ia-rise" style="margin: 0 0 16px; display: inline-block; background: {{c.pink}}; color: #FFFFFF; font-weight: 800; letter-spacing: 1.5px; font-size: 13px; padding: 8px 14px; border-radius: 999px">{{t.eyebrow}}</p>
+<h1 class="ia-rise ia-d1" style="margin: 0; font-size: clamp(52px, 12vw, 84px); line-height: 0.95; font-weight: 700; white-space: pre-line">{{t.h1a}}<span style="color: {{c.yellow}}; display: block">{{t.h1b}}</span></h1>
+<p class="ia-rise ia-d2" style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; color: #DCDDFF; max-width: 520px">{{t.lead}}</p>
+<div class="ia-rise ia-d3" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a class="ia-btn" href="#registro" style="background: {{c.yellow}}; color: {{c.ink}}; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 17px; text-decoration: none">{{t.cta1}}</a>
+<a class="ia-btn" href="#album" style="background: rgba(255,255,255,0.14); color: #FFFFFF; padding: 18px 30px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none">{{t.cta2}}</a>
+</div>
+<div class="ia-rise ia-d4" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
+<sc-for list="{{t.chips}}" as="ch" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.yellow}}"></span>{{ch}}</span>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1">
+<svg class="ia-burst" aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 4%; width: 92%; height: 92%"><polygon fill="{{c.yellow}}" points="100,0 112,30 140,10 141,42 175,35 163,65 198,75 172,95 198,118 165,128 178,160 145,155 142,190 115,170 100,200 85,170 58,190 55,155 22,160 35,128 2,118 28,95 2,75 37,65 25,35 59,42 60,10 88,30"></polygon></svg>
+<div class="ia-float" style="--r: 8deg; position: absolute; left: 2%; top: 22%; width: 42%; background: #FFFFFF; padding: 8px 8px 12px; border-radius: 18px; box-shadow: 0 14px 28px rgba(18,19,48,.3)">
+<img src="/_blob/b91bd6ccf5f2666e6332b65e73ad8865" alt="Estampa ilustrada: jugadora rematando de volea" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 12px">
+<p style="margin: 8px 4px 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; color: {{c.ink}}">{{names.mx}}</p>
+</div>
+<div class="ia-float ia-f2" style="--r: -6deg; position: absolute; left: 44%; top: 4%; width: 46%; background: #FFFFFF; padding: 8px 8px 12px; border-radius: 18px; box-shadow: 0 14px 28px rgba(18,19,48,.3)">
+<img src="/_blob/6bab24d1181e3fab356bc22ba3127f85" alt="Estampa ilustrada: portera celebrando" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 12px">
+<p style="margin: 8px 4px 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; color: {{c.ink}}">{{names.br}}</p>
+</div>
+<div class="ia-float ia-f3" style="--r: -12deg; position: absolute; left: 50%; top: 56%; width: 38%; background: #FFFFFF; padding: 8px 8px 12px; border-radius: 18px; box-shadow: 0 14px 28px rgba(18,19,48,.3)">
+<img src="/_blob/ea4a0794923fc758e2bfff45d419bdd7" alt="Estampa ilustrada: jugadora regateando" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 12px">
+<p style="margin: 8px 4px 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; color: {{c.ink}}">{{names.dz}}</p>
+</div>
+<div class="ia-pop" style="--r: 8deg; position: absolute; left: 6%; top: 4%; background: {{c.pink}}; color: #FFFFFF; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 8px 14px; border-radius: 999px">{{t.newSticker}}</div>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: {{c.pink}}; color: {{c.yellow}}; overflow: hidden; padding: 16px 0">
+<div class="ia-track">
+<sc-for list="{{marquee}}" as="m" hint-placeholder-count="8">
+<span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; padding: 0 24px">{{m}} ✦</span>
+</sc-for>
+</div>
+</div>
+
+<section id="futbol" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 40px">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: {{c.pink}}">{{t.leaguesEyebrow}}</p>
+<h2 style="margin: 0 0 32px; font-size: 56px; line-height: 1; font-weight: 700">{{t.leaguesTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{comps}}" as="cp" hint-placeholder-count="5">
+<div class="ia-reveal" style="position: relative; background: {{cp.bg}}; color: {{cp.fg}}; border-radius: 24px; padding: 22px; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; box-shadow: {{cp.shadow}}; border: {{cp.border}}">
+<span style="position: absolute; top: 14px; left: 14px; background: {{cp.tagBg}}; color: {{cp.tagFg}}; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px">{{cp.tag}}</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1">{{cp.name}}</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; opacity: .9">{{cp.sub}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="album" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 88px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: {{c.pink}}">{{t.albumEyebrow}}</p>
+<h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 700">{{t.albumTitle}}</h2>
+</div>
+<p style="flex: 1 1 340px; min-width: 0; margin: 0; color: {{c.muted}}; font-size: 17px; line-height: 1.6">{{t.albumLead}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px">
+<sc-for list="{{stamps}}" as="s" hint-placeholder-count="6">
+<div class="ia-sticker" style="--r: {{s.rot}}; background: #FFFFFF; border-radius: 18px; padding: 8px 8px 14px; box-shadow: 0 10px 24px rgba(18,19,48,.16)">
+<div style="aspect-ratio: 1 / 1; background: {{s.bg}}; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: {{s.border}}">
+<sc-if value="{{s.img}}" hint-placeholder-val="{{ true }}">
+<img src="{{s.img}}" alt="{{s.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</sc-if>
+<sc-if value="{{s.locked}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 64px; color: #9DA2D6">?</span>
+</sc-if>
+</div>
+<h3 style="margin: 10px 4px 0; font-size: 22px">{{s.name}}</h3>
+<p style="margin: 2px 4px 0; font-size: 13px; color: {{c.muted}}">{{s.how}}</p>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 36px; text-align: center"><a class="ia-btn" href="#registro" style="display: inline-block; background: {{c.blue}}; color: #FFFFFF; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 17px; text-decoration: none">{{t.albumCta}}</a></div>
+</section>
+
+<section id="como" style="background: {{c.blue}}; color: #FFFFFF; padding: 88px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<h2 style="margin: 0 0 40px; font-size: 56px; font-weight: 700">{{t.howTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div class="ia-reveal" style="background: {{s.bg}}; color: {{s.fg}}; border-radius: 28px; padding: 28px">
+<p style="margin: 0; font-family: 'Oswald', sans-serif; font-size: 64px; line-height: 1; font-weight: 700">{{s.n}}</p>
+<h3 style="margin: 14px 0 8px; font-size: 28px">{{s.title}}</h3>
+<p style="margin: 0; line-height: 1.55; font-weight: 500">{{s.body}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="puntos" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-size: 56px; line-height: 1; font-weight: 700">{{t.ptsTitle}}</h2>
+<p style="margin: 0; color: {{c.muted}}; font-size: 17px; line-height: 1.6">{{t.ptsLead}}</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{t.rules}}" as="x" hint-placeholder-count="5">
+<div class="ia-reveal" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #FFFFFF; border-radius: 20px; padding: 16px 22px; box-shadow: 0 4px 14px rgba(18,19,48,.07)">
+<span style="font-size: 16px; font-weight: 600">{{x.label}}</span>
+<span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; color: {{c.blue}}; white-space: nowrap">{{x.pts}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="premios" style="background: {{c.yellow}}; color: {{c.ink}}; padding: 88px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; margin-bottom: 36px">
+<h2 style="margin: 0; font-size: 56px; font-weight: 700">{{t.prizesTitle}}</h2>
+<p style="margin: 0; font-weight: 800; font-size: 15px; background: {{c.ink}}; color: {{c.yellow}}; padding: 8px 16px; border-radius: 999px">{{t.prizesNote}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="ia-reveal" style="background: {{c.blue}}; color: #FFFFFF; border-radius: 28px; padding: 28px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: {{c.yellow}}">{{t.grand}}</p>
+<h3 style="margin: 10px 0 8px; font-size: 32px">{{t.shirt}}</h3>
+<p style="margin: 0; color: #DCDDFF; line-height: 1.55">{{t.shirtBody}}</p>
+</div>
+<sc-for list="{{t.medals}}" as="m" hint-placeholder-count="3">
+<div class="ia-reveal" style="background: #FFFFFF; border-radius: 28px; padding: 28px">
+<h3 style="margin: 0 0 8px; font-size: 28px">{{m.title}}</h3>
+<p style="margin: 0; line-height: 1.55; color: {{c.muted}}">{{m.body}}</p>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 36px; text-align: center"><a class="ia-btn" href="#registro" style="display: inline-block; background: {{c.ink}}; color: {{c.yellow}}; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 17px; text-decoration: none">{{t.prizesCta}}</a></div>
+</div>
+</section>
+
+<section id="marcas" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 0">
+<div style="background: {{c.ink}}; color: #FFFFFF; border-radius: 32px; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: {{c.pink}}">{{t.brandEyebrow}}</p>
+<h2 style="margin: 0 0 12px; font-size: 40px; line-height: 1.05; font-weight: 700">{{t.brandTitle}}</h2>
+<p style="margin: 0; color: #C9CCEB; line-height: 1.55">{{t.brandLead}}</p>
+</div>
+<a class="ia-btn" href="mailto:[TU-CORREO]?subject=Patrocinio%20Iara" style="background: {{c.yellow}}; color: {{c.ink}}; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap">{{t.brandCta}}</a>
+</div>
+</section>
+
+<section id="registro" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px">
+<div style="background: #FFFFFF; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; box-shadow: 0 16px 40px rgba(18,19,48,.1)">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 22px; align-items: center">
+<div class="ia-pop" style="--r: -6deg; width: 124px; flex: 0 0 124px; background: #FFFFFF; padding: 7px 7px 10px; border-radius: 16px; box-shadow: 0 10px 24px rgba(18,19,48,.22)">
+<img src="/_blob/6bab24d1181e3fab356bc22ba3127f85" alt="Estampa ilustrada de una portera celebrando" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 10px">
+</div>
+<div style="min-width: 0">
+<h2 style="margin: 0 0 10px; font-size: 44px; line-height: 1; font-weight: 700">{{t.regTitle}}</h2>
+<p style="margin: 0; color: {{c.muted}}; line-height: 1.55">{{t.regLead}}</p>
+</div>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px" onSubmit="{{submit}}">
+<label for="correo" style="font-size: 14px; font-weight: 700">{{t.emailLabel}}</label>
+<input id="correo" type="email" required onInput="{{onEmail}}" placeholder="{{t.emailPh}}" style="background: {{c.bg}}; border: 2px solid #D3D7F5; border-radius: 16px; padding: 15px 18px; color: {{c.ink}}; font-size: 16px; font-family: inherit">
+<label for="whats" style="font-size: 14px; font-weight: 700">{{t.waLabel}}</label>
+<div style="display: flex; gap: 8px">
+<span style="display: flex; align-items: center; padding: 0 16px; border-radius: 16px; background: #DCDDFF; font-weight: 700">{{t.waPrefix}}</span>
+<input id="whats" type="tel" placeholder="55 1234 5678" style="flex: 1 1 auto; min-width: 0; background: {{c.bg}}; border: 2px solid #D3D7F5; border-radius: 16px; padding: 15px 18px; color: {{c.ink}}; font-size: 16px; font-family: inherit">
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: {{c.ink}}; font-weight: 600"><input type="checkbox" name="album" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #2B2BD9">{{t.albumWant}}</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: {{c.muted}}"><input type="checkbox" required style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #2B2BD9">{{t.consent}}</label>
+<button class="ia-btn" type="submit" style="background: {{c.blue}}; color: #FFFFFF; border: 0; border-radius: 999px; padding: 17px 26px; font-weight: 800; font-size: 17px; font-family: inherit; cursor: pointer">{{t.regBtn}}</button>
+<p style="margin: 0; font-size: 13px; color: {{c.muted}}; text-align: center">{{t.regNote}}</p>
+
+</form>
+</div>
+</section>
+
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.inTitle}}" style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(18,19,48,0.9); overflow: hidden; animation: iaDim .35s ease both">
+<sc-for list="{{confetti}}" as="p" hint-placeholder-count="0">
+<span class="ia-shot" style="left: {{p.x}}; --dx: {{p.dx}}; --up: {{p.up}}; --fall: {{p.fall}}; --t: {{p.t}}; animation-delay: {{p.delay}}"><span class="ia-flut" style="width: {{p.w}}; height: {{p.h}}; background: {{p.color}}; border-radius: {{p.r}}; animation-duration: {{p.spin}}"></span></span>
+</sc-for>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px; text-align: center">
+<h2 class="ia-pop2" style="margin: 0; font-size: clamp(54px, 11vw, 104px); line-height: 1; font-weight: 700; color: #FFFFFF">{{inA}} <span style="color: {{c.yellow}}">{{inB}}</span></h2>
+<div class="ia-late" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 18px; padding: 14px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 800; color: {{c.yellow}}">{{email}}</span>
+<span style="color: #DCDDFF; font-size: 15px">{{t.inMsg}}</span>
+</div>
+<a class="ia-late ia-btn" href="{{shareUrl}}" target="_blank" rel="noopener" style="background: {{c.green}}; color: #FFFFFF; border-radius: 999px; padding: 16px 26px; font-weight: 800; font-size: 17px; text-decoration: none">{{t.inShare}}</a>
+<button class="ia-late ia-btn" type="button" onClick="{{close}}" style="background: {{c.yellow}}; color: {{c.ink}}; border: 0; border-radius: 999px; padding: 14px 24px; font-weight: 800; font-size: 16px; font-family: inherit; cursor: pointer">{{t.inBtn}}</button>
+</div>
+</div>
+</sc-if>
+<footer style="background: {{c.ink}}; color: #C9CCEB; padding: 32px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px">
+<span>{{t.foot}}</span>
+<span><a href="#" style="color: {{c.yellow}}">{{t.rulesLink}}</a> · <a href="#" style="color: {{c.yellow}}">{{t.privacy}}</a></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"defaultLang":{"editor":"enum","options":["es","esES","en","pt"],"default":"es"},"$preview":{"width":1280,"height":4400}}'>
+const C = { bg: '#F2F4FF', ink: '#121330', muted: '#4A4D6B', blue: '#2B2BD9', yellow: '#FFDF00', pink: '#D81B60', green: '#00A651', lav: '#DCDDFF' };
+const IMG = { volea: '/_blob/b91bd6ccf5f2666e6332b65e73ad8865', regate: '/_blob/ea4a0794923fc758e2bfff45d419bdd7', portera: '/_blob/6bab24d1181e3fab356bc22ba3127f85' };
+const I18N = {
+  es: {
+    navLeagues: 'Ligas', navAlbum: 'Álbum', navPrizes: 'Premios', navCta: 'Únete', waPrefix: '+52',
+    eyebrow: 'MUNDIAL FEMENIL · BRASIL 2027',
+    h1a: 'Pronostica.\nColecciona.', h1b: 'Presume.',
+    lead: 'La quiniela gratis del futbol femenil. Arma tu liga con tu grupo de WhatsApp, acierta marcadores y llena tu álbum de estampas ilustradas.',
+    cta1: 'Aparta tu lugar gratis', cta2: 'Ver el álbum', newSticker: '¡ESTAMPA NUEVA!',
+    chips: ['Gratis', 'Premios en México', 'Ligas con tu grupo'],
+    marquee: ['64 partidos', '32 selecciones', '24 jun – 25 jul', 'Liga femenil de México', 'Llena tu álbum'],
+    leaguesEyebrow: 'ELIGE TU FUTBOL', leaguesTitle: 'Una app, todas tus ligas',
+    available: 'Disponible', soon: 'Próximamente',
+    albumEyebrow: 'ÁLBUM DEL MUNDIAL', albumTitle: '32 selecciones, 32 estampas',
+    albumLead: 'Cada acierto te acerca a la estampa de la selección que jugó. Colecciónalas todas y presume tu álbum en el grupo.',
+    albumCta: 'Quiero el álbum impreso',
+    stampHow: ['Marcador exacto', 'Racha de 5 días', 'Acertaste un 0 – 0', 'Acierta su partido', 'Acierta su partido', 'Acierta su partido'],
+    howTitle: 'Cómo funciona',
+    steps: [
+      { n: '01', title: 'Elige tu futbol', body: 'Mundial, liga femenil de México y más. Regístrate gratis con tu correo.' },
+      { n: '02', title: 'Pronostica', body: 'Llena un grupo en un minuto. Cada pronóstico se cierra cuando empieza el partido.' },
+      { n: '03', title: 'Presume', body: 'Comparte la tabla y tus estampas en tu grupo de WhatsApp con un toque.' }
+    ],
+    ptsTitle: 'Así se suman puntos',
+    ptsLead: 'En eliminatorias los puntos valen más, para que la tabla se decida hasta la final en el Maracaná.',
+    rules: [
+      { label: 'Marcador exacto', pts: '5 pts' },
+      { label: 'Resultado + diferencia de goles', pts: '3 pts' },
+      { label: 'Solo ganador o empate', pts: '2 pts' },
+      { label: 'Octavos a semifinales', pts: 'x1.5' },
+      { label: 'Final y campeona pronosticada', pts: 'x2 · +10' }
+    ],
+    prizesTitle: 'Premios', prizesNote: 'Solo en México · mayores de 18', grand: 'GRAN PREMIO', shirt: 'Playera de tu selección',
+    shirtBody: 'Para quien quede #1 en la tabla general del Mundial.',
+    prizesCta: 'Aparta tu lugar y juega por la playera',
+    medals: [
+      { title: 'Ojo de halcón', body: 'Para quien acierte más marcadores exactos.' },
+      { title: 'Racha', body: 'Premios de nuestras tiendas aliadas por rachas largas.' },
+      { title: 'Reina de la jornada', body: 'Para el mejor puntaje de cada jornada.' }
+    ],
+    brandEyebrow: 'PARA MARCAS', brandTitle: '¿Tu marca en cada grupo de WhatsApp?', brandLead: 'Patrocina una jornada, una liga o todo el Mundial. Te mandamos los paquetes y agendamos una llamada de 15 minutos.', brandCta: 'Quiero patrocinar',
+    regTitle: 'Aparta tu lugar', regLead: 'Te avisamos en cuanto abran los pronósticos. Quienes se registren primero entran a la beta.',
+    emailLabel: 'Correo', emailPh: 'tu@correo.com', waLabel: 'WhatsApp (opcional)',
+    albumWant: 'Apártame el álbum impreso (sin pago, solo para saber cuántos imprimir).', consent: 'Acepto recibir avisos de Iara y el aviso de privacidad.', regNote: 'Sin spam: solo te escribimos para avisarte cuándo jugar.', regBtn: 'Apartar mi lugar', inTitle: '¡Estás dentro!', inMsg: 'Te escribimos cuando abran los pronósticos. Mientras, invita a tu grupo: una liga es más divertida con rivales.', inShare: 'Invitar a mi grupo de WhatsApp', shareMsg: 'Me apunté a Iara, la quiniela gratis del futbol femenil para el Mundial 2027. ¿Armamos nuestra liga?', inBtn: 'Seguir viendo', regOk: '¡Listo! Te avisamos pronto.',
+    foot: 'Quiniela Iara · Participación gratuita, sin compra necesaria. Iara no está afiliada a la FIFA, a la liga femenil ni a sus clubes.', rulesLink: 'Bases y reglamento', privacy: 'Aviso de privacidad'
+  },
+  en: {
+    navLeagues: 'Leagues', navAlbum: 'Album', navPrizes: 'Prizes', navCta: 'Join', waPrefix: '+1',
+    eyebrow: "WOMEN'S WORLD CUP · BRAZIL 2027",
+    h1a: 'Predict.\nCollect.', h1b: 'Show off.',
+    lead: "The free prediction game for women's football. Start a league with your WhatsApp group, call the scores and fill your album of illustrated stamps.",
+    cta1: 'Save my spot, free', cta2: 'See the album', newSticker: 'NEW STAMP!',
+    chips: ['Free', 'Prizes in Mexico', 'Leagues with your group'],
+    marquee: ['64 matches', '32 teams', 'Jun 24 – Jul 25', "Mexico's women's league", 'Fill your album'],
+    leaguesEyebrow: 'PICK YOUR FOOTBALL', leaguesTitle: 'One app, all your leagues',
+    available: 'Available', soon: 'Coming soon',
+    albumEyebrow: 'WORLD CUP ALBUM', albumTitle: '32 teams, 32 stamps',
+    albumLead: 'Every correct pick brings you closer to the stamp of the team that played. Collect them all and show off your album in the group.',
+    albumCta: 'I want the printed album',
+    stampHow: ['Exact score', '5-day streak', 'Called a 0 – 0', 'Get their match right', 'Get their match right', 'Get their match right'],
+    howTitle: 'How it works',
+    steps: [
+      { n: '01', title: 'Pick your football', body: "World Cup, Mexico's women's league and more. Sign up free with your email." },
+      { n: '02', title: 'Predict', body: 'Fill a whole group in a minute. Each pick locks at kickoff.' },
+      { n: '03', title: 'Show off', body: 'Share the table and your stamps with your WhatsApp group in one tap.' }
+    ],
+    ptsTitle: 'How points work',
+    ptsLead: 'Knockout matches are worth more, so the table stays open until the final at the Maracanã.',
+    rules: [
+      { label: 'Exact score', pts: '5 pts' },
+      { label: 'Result + goal difference', pts: '3 pts' },
+      { label: 'Winner or draw only', pts: '2 pts' },
+      { label: 'Round of 16 to semifinals', pts: 'x1.5' },
+      { label: 'Final and champion pick', pts: 'x2 · +10' }
+    ],
+    prizesTitle: 'Prizes', prizesNote: 'Mexico only · 18+', grand: 'GRAND PRIZE', shirt: "Your team's jersey",
+    shirtBody: 'For the #1 on the World Cup overall table.',
+    prizesCta: 'Save your spot and play for the jersey',
+    medals: [
+      { title: 'Hawk eye', body: 'For the most exact scores.' },
+      { title: 'Streak', body: 'Prizes from our partner stores for long streaks.' },
+      { title: 'Queen of the matchday', body: 'For the top score of each matchday.' }
+    ],
+    brandEyebrow: 'FOR BRANDS', brandTitle: 'Your brand in every WhatsApp group?', brandLead: "Sponsor a matchday, a league or the whole World Cup. We'll send you our packages and book a 15-minute call.", brandCta: 'Become a sponsor',
+    regTitle: 'Save your spot', regLead: "We'll let you know as soon as predictions open. Early sign-ups get into the beta.",
+    emailLabel: 'Email', emailPh: 'you@email.com', waLabel: 'WhatsApp (optional)',
+    albumWant: 'Reserve a printed album for me (no payment, just so we know how many to print).', consent: 'I agree to get updates from Iara and accept the privacy notice.', regNote: 'No spam: we only write to tell you when to play.', regBtn: 'Save my spot', inTitle: 'You\'re in!', inMsg: 'We\'ll email you when predictions open. Meanwhile, invite your group: a league is more fun with rivals.', inShare: 'Invite my WhatsApp group', shareMsg: "I signed up for Iara, the free women's football prediction game for the 2027 World Cup. Want to start our league?", inBtn: 'Keep exploring', regOk: "Done! We'll be in touch soon.",
+    foot: 'Iara Predictor · Free to play, no purchase necessary. Iara is not affiliated with FIFA, any league or its clubs.', rulesLink: 'Official rules', privacy: 'Privacy notice'
+  },
+  pt: {
+    navLeagues: 'Ligas', navAlbum: 'Álbum', navPrizes: 'Prêmios', navCta: 'Entrar', waPrefix: '+55',
+    eyebrow: 'COPA DO MUNDO FEMININA · BRASIL 2027',
+    h1a: 'Palpite.\nColecione.', h1b: 'Mostre.',
+    lead: 'O bolão grátis do futebol feminino. Crie sua liga com o grupo do WhatsApp, acerte os placares e complete seu álbum de figurinhas ilustradas.',
+    cta1: 'Garanta sua vaga grátis', cta2: 'Ver o álbum', newSticker: 'FIGURINHA NOVA!',
+    chips: ['Grátis', 'Ligas com seu grupo', 'Figurinhas ilustradas'],
+    marquee: ['64 jogos', '32 seleções', '24 jun – 25 jul', 'Brasileirão Feminino em breve', 'Complete seu álbum'],
+    leaguesEyebrow: 'ESCOLHA SEU FUTEBOL', leaguesTitle: 'Um app, todas as suas ligas',
+    available: 'Disponível', soon: 'Em breve',
+    albumEyebrow: 'ÁLBUM DA COPA', albumTitle: '32 seleções, 32 figurinhas',
+    albumLead: 'Cada acerto te aproxima da figurinha da seleção que jogou. Colecione todas e mostre seu álbum no grupo.',
+    albumCta: 'Quero o álbum impresso',
+    stampHow: ['Placar exato', 'Sequência de 5 dias', 'Acertou um 0 – 0', 'Acerte o jogo', 'Acerte o jogo', 'Acerte o jogo'],
+    howTitle: 'Como funciona',
+    steps: [
+      { n: '01', title: 'Escolha seu futebol', body: 'Copa do Mundo, liga feminina do México e mais. Cadastre-se grátis com seu e-mail.' },
+      { n: '02', title: 'Dê seus palpites', body: 'Preencha um grupo em um minuto. Cada palpite fecha quando o jogo começa.' },
+      { n: '03', title: 'Mostre no grupo', body: 'Compartilhe a tabela e suas figurinhas no grupo do WhatsApp com um toque.' }
+    ],
+    ptsTitle: 'Como somar pontos',
+    ptsLead: 'No mata-mata os pontos valem mais, para a tabela ser decidida até a final no Maracanã.',
+    rules: [
+      { label: 'Placar exato', pts: '5 pts' },
+      { label: 'Resultado + saldo de gols', pts: '3 pts' },
+      { label: 'Só vencedor ou empate', pts: '2 pts' },
+      { label: 'Oitavas às semifinais', pts: 'x1.5' },
+      { label: 'Final e campeã apostada', pts: 'x2 · +10' }
+    ],
+    prizesTitle: 'Prêmios', prizesNote: 'Prêmios físicos só no México', grand: 'GRANDE PRÊMIO (MÉXICO)', shirt: 'Camisa da sua seleção',
+    shirtBody: 'No Brasil você joga pela glória, pelas medalhas e pelo álbum.',
+    prizesCta: 'Garanta sua vaga e entre na disputa',
+    medals: [
+      { title: 'Olho de águia', body: 'Para quem acertar mais placares exatos.' },
+      { title: 'Sequência', body: 'Medalhas para as maiores sequências de acertos.' },
+      { title: 'Rainha da rodada', body: 'Para a maior pontuação de cada rodada.' }
+    ],
+    brandEyebrow: 'PARA MARCAS', brandTitle: 'Sua marca em cada grupo de WhatsApp?', brandLead: 'Patrocine uma rodada, uma liga ou a Copa inteira. Enviamos os pacotes e marcamos uma conversa de 15 minutos.', brandCta: 'Quero patrocinar',
+    regTitle: 'Garanta sua vaga', regLead: 'Avisamos assim que os palpites abrirem. Quem se cadastrar primeiro entra no beta.',
+    emailLabel: 'E-mail', emailPh: 'voce@email.com', waLabel: 'WhatsApp (opcional)',
+    albumWant: 'Reserve um álbum impresso para mim (sem pagamento, só para sabermos quantos imprimir).', consent: 'Aceito receber avisos da Iara e o aviso de privacidade.', regNote: 'Sem spam: só escrevemos para avisar quando jogar.', regBtn: 'Garantir minha vaga', inTitle: 'Você está dentro!', inMsg: 'Avisamos quando os palpites abrirem. Enquanto isso, chame seu grupo: liga boa tem rival.', inShare: 'Convidar meu grupo do WhatsApp', shareMsg: 'Me inscrevi na Iara, o bolão grátis do futebol feminino para a Copa 2027. Bora montar nossa liga?', inBtn: 'Continuar vendo', regOk: 'Pronto! Avisamos em breve.',
+    foot: 'Bolão Iara · Participação gratuita, sem necessidade de compra. A Iara não tem vínculo com a FIFA, ligas ou clubes.', rulesLink: 'Regulamento', privacy: 'Aviso de privacidade'
+  }
+};
+I18N.esES = Object.assign({}, I18N.es, {
+  navCta: 'Apúntate', waPrefix: '+34',
+  eyebrow: 'MUNDIAL FEMENINO · BRASIL 2027',
+  lead: 'La porra gratis del fútbol femenino. Monta tu liga con tu grupo de WhatsApp, acierta resultados y completa tu álbum de cromos ilustrados.',
+  cta1: 'Reserva tu plaza gratis', newSticker: '¡CROMO NUEVO!',
+  chips: ['Gratis', 'Ligas con tu grupo', 'Cromos ilustrados'],
+  marquee: ['64 partidos', '32 selecciones', '24 jun – 25 jul', 'Liga española, próximamente', 'Completa tu álbum'],
+  leaguesEyebrow: 'ELIGE TU FÚTBOL',
+  albumTitle: '32 selecciones, 32 cromos',
+  albumLead: 'Cada acierto te acerca al cromo de la selección que jugó. Consíguelos todos y presume de álbum en el grupo.',
+  albumCta: 'Quiero jugar',
+  stampHow: ['Resultado exacto', 'Racha de 5 días', 'Acertaste un 0-0', 'Acierta su partido', 'Acierta su partido', 'Acierta su partido'],
+  steps: [
+    { n: '01', title: 'Elige tu fútbol', body: 'El Mundial y más ligas en camino. Apúntate gratis con tu correo.' },
+    { n: '02', title: 'Haz tu porra', body: 'Rellena un grupo en un minuto. Cada pronóstico se cierra cuando empieza el partido.' },
+    { n: '03', title: 'Presume', body: 'Comparte la clasificación y tus cromos en tu grupo de WhatsApp con un toque.' }
+  ],
+  rules: [
+    { label: 'Resultado exacto', pts: '5 pts' },
+    { label: 'Ganador + diferencia de goles', pts: '3 pts' },
+    { label: 'Solo ganador o empate', pts: '2 pts' },
+    { label: 'Octavos a semifinales', pts: 'x1.5' },
+    { label: 'Final y campeona pronosticada', pts: 'x2 · +10' }
+  ],
+  prizesNote: 'Premios físicos solo en México', grand: 'GRAN PREMIO (MÉXICO)', shirt: 'Camiseta de tu selección',
+  shirtBody: 'En España juegas por la gloria, las medallas y el álbum.',
+  prizesCta: 'Reserva tu plaza y entra en la porra',
+  medals: [
+    { title: 'Ojo de halcón', body: 'Para quien acierte más resultados exactos.' },
+    { title: 'Racha', body: 'Medallas para las rachas de aciertos más largas.' },
+    { title: 'Reina de la jornada', body: 'Para la mejor puntuación de cada jornada.' }
+  ],
+  brandLead: 'Patrocina una jornada, una liga o todo el Mundial. Te enviamos los paquetes y agendamos una llamada de 15 minutos.',
+  regTitle: 'Reserva tu plaza', regLead: 'Te avisamos en cuanto se abran los pronósticos. Quienes se apunten primero entran en la beta.',
+  emailPh: 'tu@correo.es',
+  albumWant: 'Me interesa el álbum impreso si llega a España (sin pago, solo para saber cuántos imprimir).',
+  consent: 'Acepto recibir avisos de Iara y la política de privacidad.', regNote: 'Sin spam: solo te escribimos para avisarte de cuándo jugar.', regBtn: 'Reservar mi plaza',
+  inTitle: '¡Ya estás dentro!', inMsg: 'Te escribimos cuando se abran los pronósticos. Mientras, invita a tu grupo: una porra es más divertida con rivales.',
+  shareMsg: 'Me he apuntado a Iara, la porra gratis del fútbol femenino para el Mundial 2027. ¿Montamos nuestra liga?', inBtn: 'Seguir mirando', regOk: '¡Listo! Te avisamos pronto.',
+  foot: 'Porra Iara · Participación gratuita, sin compra necesaria. Iara no está afiliada a la FIFA, a ninguna liga ni a sus clubes.', privacy: 'Política de privacidad'
+});
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let guess = null;
+    try { const full = (navigator.language || '').toLowerCase(), n = full.slice(0, 2); if (full === 'es-es') guess = 'esES'; else if (I18N[n]) guess = n; } catch (e) {}
+    this.state = { sent: false, lang: guess, email: '' };
+  }
+  cheer() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ac = new AC(), now = ac.currentTime, out = ac.createGain(); out.gain.value = 0.5; out.connect(ac.destination);
+      const noise = (at, dur, freq, vol) => { const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.8; g.gain.value = vol; src.connect(f); f.connect(g); g.connect(out); src.start(at); };
+      const tone = (at, f0, dur, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f0, at); g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); o.connect(g); g.connect(out); o.start(at); o.stop(at + dur + 0.05); };
+      noise(now, 0.25, 900, 1.2); noise(now + 0.06, 0.2, 1400, 0.9); noise(now + 0.35, 0.25, 1100, 0.8);
+      for (let k = 0; k < 14; k++) noise(now + 0.3 + k * 0.07, 0.05, 3500 + (k % 4) * 600, 0.25);
+      const whistle = (at, dur) => { const o = ac.createOscillator(), lfo = ac.createOscillator(), depth = ac.createGain(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'sine'; o.frequency.setValueAtTime(2900, at); lfo.type = 'sine'; lfo.frequency.value = 34; depth.gain.value = 220; lfo.connect(depth); depth.connect(o.frequency); f.type = 'highpass'; f.frequency.value = 1500; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.28, at + 0.015); g.gain.setValueAtTime(0.28, at + dur - 0.04); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); o.connect(f); f.connect(g); g.connect(out); o.start(at); lfo.start(at); o.stop(at + dur + 0.05); lfo.stop(at + dur + 0.05); noise(at, dur, 3000, 0.12); };
+      whistle(now + 0.2, 0.16); whistle(now + 0.45, 0.16); whistle(now + 0.7, 0.75);
+      setTimeout(() => { try { ac.close(); } catch (e) {} }, 3000);
+    } catch (e) {}
+  }
+  renderVals() {
+    const lang = this.state.lang || this.props.defaultLang || 'es';
+    const t = I18N[lang] || I18N.es;
+    const c = C;
+    const N = lang === 'esES' ? ['México', 'Argelia', 'Brasil', 'Japón', 'EE. UU.', 'N. Zelanda'] : lang === 'en' ? ['Mexico', 'Algeria', 'Brazil', 'Japan', 'USA', 'New Zealand'] : lang === 'pt' ? ['México', 'Argélia', 'Brasil', 'Japão', 'EUA', 'Nova Zelândia'] : ['México', 'Argelia', 'Brasil', 'Japón', 'EUA', 'N. Zelanda'];
+    const on = { tagBg: c.yellow, tagFg: c.ink, tag: t.available, shadow: '0 14px 28px rgba(18,19,48,.22)', border: '4px solid #FFFFFF' };
+    const off = { tagBg: 'rgba(255,255,255,0.92)', tagFg: c.ink, tag: t.soon, shadow: 'none', border: '0' };
+    return {
+      t, c,
+      names: { mx: N[0], dz: N[1], br: N[2] },
+      sent: this.state.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); this.cheer(); },
+      email: this.state.email,
+      onEmail: (e) => this.setState({ email: e && e.target ? e.target.value : '' }),
+      close: () => this.setState({ sent: false }),
+      shareUrl: (() => { let u = ''; try { u = location.href.split('#')[0]; } catch (e) {} return 'https://wa.me/?text=' + encodeURIComponent(t.shareMsg + (u ? ' ' + u : '')); })(),
+      inA: t.inTitle.split(' ').slice(0, -1).join(' '),
+      inB: t.inTitle.split(' ').slice(-1).join(''),
+      confetti: this.state.sent ? Array.from({ length: 140 }, (_, i) => { const left = i % 2 === 0, cols = [c.yellow, c.green, c.pink, c.blue, '#FFFFFF', '#FF9F1C']; const spread = 8 + ((i * 37) % 62); return { x: left ? '-10px' : 'calc(100% + 10px)', dx: (left ? spread : -spread) + 'vw', up: '-' + (55 + ((i * 53) % 40)) + 'vh', fall: (15 + ((i * 29) % 30)) + 'vh', t: (2.4 + ((i * 17) % 14) / 10).toFixed(1) + 's', delay: (((i * 13) % 9) * 0.03 + (i % 3 === 0 ? 0.35 : 0)).toFixed(2) + 's', w: (7 + (i % 4) * 2) + 'px', h: (i % 3 === 0 ? 7 : 13 + (i % 3)) + 'px', r: i % 6 === 0 ? '50%' : '2px', color: cols.at(i % 6), spin: (0.6 + ((i * 7) % 8) / 10).toFixed(1) + 's' }; }) : [],
+      langs: ['es', 'en', 'pt'].map((code) => ({
+        code: code.toUpperCase(), on: (code === lang || (code === 'es' && lang === 'esES')) ? 'true' : 'false',
+        bg: (code === lang || (code === 'es' && lang === 'esES')) ? c.yellow : 'transparent', fg: (code === lang || (code === 'es' && lang === 'esES')) ? c.ink : '#FFFFFF',
+        pick: () => this.setState({ lang: code })
+      })),
+      marquee: [...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee],
+      comps: [
+        { name: lang === 'pt' ? 'Copa Feminina' : lang === 'en' ? "Women's World Cup" : lang === 'esES' ? 'Mundial Femenino' : 'Mundial Femenil', sub: 'Brasil 2027', bg: c.blue, fg: '#FFFFFF', ...on },
+        { name: lang === 'en' ? "Women's League" : lang === 'pt' ? 'Liga Feminina' : 'Liga Femenil', sub: lang === 'en' ? 'Mexico' : 'México', bg: c.green, fg: '#FFFFFF', ...on },
+        { name: 'NWSL', sub: lang === 'en' ? 'United States' : 'Estados Unidos', bg: c.pink, fg: '#FFFFFF', ...off },
+        { name: 'Brasileirão', sub: 'Feminino', bg: c.yellow, fg: c.ink, ...off, tagBg: c.ink, tagFg: '#FFFFFF' },
+        { name: 'WSL', sub: lang === 'en' ? 'England' : lang === 'pt' ? 'Inglaterra' : 'Inglaterra', bg: c.lav, fg: '#0B0B6E', ...off, tagBg: '#FFFFFF' }
+      ],
+      steps: t.steps.map((s, i) => ({ ...s, bg: [c.yellow, '#FFFFFF', c.pink][i], fg: [c.ink, c.ink, '#FFFFFF'][i] })),
+      stamps: [
+        { name: N[0], how: t.stampHow[0], img: IMG.volea, locked: false, bg: '#3B8456', rot: '-3deg', border: '0', alt: 'Estampa ilustrada: jugadora rematando de volea' },
+        { name: N[1], how: t.stampHow[1], img: IMG.regate, locked: false, bg: '#E9DFC3', rot: '2deg', border: '0', alt: 'Estampa ilustrada: jugadora regateando' },
+        { name: N[2], how: t.stampHow[2], img: IMG.portera, locked: false, bg: '#FFD400', rot: '-1.5deg', border: '0', alt: 'Estampa ilustrada: portera celebrando' },
+        { name: N[3], how: t.stampHow[3], img: '', locked: true, bg: '#E3E6FF', rot: '1.5deg', border: '2px dashed #9DA2D6', alt: '' },
+        { name: N[4], how: t.stampHow[4], img: '', locked: true, bg: '#E3E6FF', rot: '-2deg', border: '2px dashed #9DA2D6', alt: '' },
+        { name: N[5], how: t.stampHow[5], img: '', locked: true, bg: '#E3E6FF', rot: '2.5deg', border: '2px dashed #9DA2D6', alt: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
