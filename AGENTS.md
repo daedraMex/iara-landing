@@ -64,11 +64,13 @@ supabase/migrations/001_registros.sql
 ## Formulario → Supabase
 
 - Tabla `public.registros` (ver `supabase/migrations/001_registros.sql`).
-- Variables (en `.env`, **nunca** en git): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`.
-  La anon key es pública por diseño: RLS solo permite INSERT.
-- `POST {PUBLIC_SUPABASE_URL}/rest/v1/registros` con headers `apikey`,
-  `Authorization: Bearer <anon>`, `Content-Type: application/json`,
-  `Prefer: return=minimal`. Body: `{email, whatsapp, quiere_album, acepta_avisos, idioma, origen}`
+- Variables (en `.env`, **nunca** en git): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+  (`sb_publishable_…`). Es pública por diseño: RLS solo permite INSERT.
+  **Nunca** uses la secret key (`sb_secret_…`) en la landing.
+- `POST {PUBLIC_SUPABASE_URL}/rest/v1/registros` con headers `apikey: <publishable>`,
+  `Content-Type: application/json`, `Prefer: return=minimal`.
+  **Sin** header `Authorization`: la publishable key no es un JWT y Supabase rechaza
+  la petición con `Invalid JWT` si va ahí. Body: `{email, whatsapp, quiere_album, acepta_avisos, idioma, origen}`
   (`origen` = `utm_source` de la URL o `document.referrer`, máx. 200 caracteres).
 - **409** (correo repetido) = éxito ("ya estabas en la lista"). Otro error = mensaje
   claro y botón para reintentar; no perder lo escrito.
