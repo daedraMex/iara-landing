@@ -11,7 +11,7 @@ const ALLOWED_ORIGINS = new Set([
 const ALLOWED_HOSTNAMES = new Set(['iaraplay.com', 'www.iaraplay.com']);
 const IDIOMAS = new Set(['es', 'es-ES', 'en', 'pt']);
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const MAX_INTENTOS_HORA = 5;
+const MAX_INTENTOS_HORA = 10;
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -283,6 +283,4 @@ export async function handler(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) {
-  Deno.serve(handler);
-}
+Deno.serve(handler);

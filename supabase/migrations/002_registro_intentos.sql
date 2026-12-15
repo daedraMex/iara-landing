@@ -19,3 +19,6 @@ revoke all on table public.registro_intentos from public, anon, authenticated;
 
 -- Sólo la Edge Function con service role necesita leer, insertar y borrar.
 grant select, insert, delete on table public.registro_intentos to service_role;
+
+grant usage on schema public to service_role;
+grant insert on public.registros to service_role;
