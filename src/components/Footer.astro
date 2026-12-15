@@ -11,7 +11,10 @@ const { t } = Astro.props;
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <span>{t.foot}</span>
+    <span class="copy">
+      <span>{t.copyright}</span>
+      <span>{t.foot}</span>
+    </span>
     <span class="links">
       <a href="/bases/">{t.rulesLink}</a>
       <span aria-hidden="true">·</span>
@@ -35,6 +38,12 @@ const { t } = Astro.props;
     gap: 16px;
     justify-content: space-between;
     font-size: 13px;
+  }
+
+  .copy {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
   }
 
   .links {
