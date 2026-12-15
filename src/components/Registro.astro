@@ -11,6 +11,12 @@ const { lang, t } = Astro.props;
 const words = t.inTitle.trim().split(/\s+/);
 const inB = words.pop() ?? '';
 const inA = words.join(' ');
+const turnstileLang: Record<Lang, string> = {
+  es: 'es',
+  'es-ES': 'es',
+  en: 'en',
+  pt: 'pt-br',
+};
 ---
 
 <section id="registro" class="registro">
@@ -40,6 +46,9 @@ const inA = words.join(' ');
       data-wa-prefix={t.waPrefix}
       data-error-network={t.errorNetwork}
       data-error-generic={t.errorGeneric}
+      data-error-captcha={t.errorCaptcha}
+      data-error-limit={t.errorLimit}
+      data-turnstile-lang={turnstileLang[lang]}
     >
       <label for="correo">{t.emailLabel}</label>
       <input
@@ -79,6 +88,8 @@ const inA = words.join(' ');
       <div class="trap" aria-hidden="true">
         <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
       </div>
+
+      <div class="turnstile" id="registro-turnstile"></div>
 
       <button class="submit" id="registro-submit" type="submit">{t.regBtn}</button>
       <p class="note">{t.regNote}</p>
@@ -294,6 +305,12 @@ const inA = words.join(' ');
     top: auto;
     width: 1px;
     height: 1px;
+    overflow: hidden;
+  }
+
+  .turnstile {
+    max-width: 100%;
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -564,6 +581,7 @@ const inA = words.join(' ');
 <script>
   const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
   const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
   const form = document.getElementById('registro-form');
   if (form) {
@@ -581,6 +599,73 @@ const inA = words.join(' ');
     const modalEmail = document.getElementById('registro-email');
     const modalClose = document.getElementById('registro-close');
     const shareLink = document.getElementById('registro-share');
+    const turnstileContainer = document.getElementById('registro-turnstile');
+    const turnstileLang = form.dataset.turnstileLang || 'es';
+
+    let turnstileWidgetId = null;
+    let turnstileLoading = false;
+    let turnstileRendered = false;
+
+    function renderTurnstile() {
+      if (turnstileRendered || !turnstileContainer || !window.turnstile || !TURNSTILE_SITE_KEY) return;
+      turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+        sitekey: TURNSTILE_SITE_KEY,
+        appearance: 'interaction-only',
+        language: turnstileLang,
+      });
+      turnstileRendered = true;
+    }
+
+    function loadTurnstile() {
+      if (turnstileLoading || turnstileRendered) return;
+      if (window.turnstile) {
+        renderTurnstile();
+        return;
+      }
+      const existing = document.querySelector('script[data-iara-turnstile]');
+      if (existing) {
+        turnstileLoading = true;
+        existing.addEventListener('load', renderTurnstile, { once: true });
+        return;
+      }
+      turnstileLoading = true;
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.setAttribute('data-iara-turnstile', '');
+      script.addEventListener('load', renderTurnstile, { once: true });
+      document.head.appendChild(script);
+    }
+
+    function getTurnstileToken() {
+      if (!window.turnstile || turnstileWidgetId === null) return '';
+      try {
+        return window.turnstile.getResponse(turnstileWidgetId) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function resetTurnstile() {
+      if (!window.turnstile || turnstileWidgetId === null) return;
+      try {
+        window.turnstile.reset(turnstileWidgetId);
+      } catch (e) {}
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadTurnstile();
+        }
+      });
+      observer.observe(form);
+    } else {
+      loadTurnstile();
+    }
+    form.addEventListener('focusin', loadTurnstile, { once: true });
 
     function showError(message) {
       errorMsg.textContent = message || '';
@@ -732,12 +817,11 @@ const inA = words.join(' ');
       hideError();
       if (submitBtn) submitBtn.disabled = true;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/registros`, {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/registrar`, {
           method: 'POST',
           headers: {
+            'content-type': 'application/json',
             apikey: SUPABASE_KEY,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
           },
           body: JSON.stringify(payload),
         });
@@ -745,11 +829,18 @@ const inA = words.join(' ');
           showSuccess(payload.email);
           return;
         }
-        showError(form.dataset.errorGeneric);
+        if (res.status === 403) {
+          showError(form.dataset.errorCaptcha);
+        } else if (res.status === 429) {
+          showError(form.dataset.errorLimit);
+        } else {
+          showError(form.dataset.errorGeneric);
+        }
       } catch (err) {
         showError(form.dataset.errorNetwork);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
+        resetTurnstile();
       }
     }
 
@@ -762,6 +853,12 @@ const inA = words.join(' ');
       }
       if (!form.checkValidity()) {
         form.reportValidity();
+        return;
+      }
+      loadTurnstile();
+      const token = getTurnstileToken();
+      if (!token) {
+        showError(form.dataset.errorCaptcha);
         return;
       }
       const waNumber = (waInput && waInput.value ? waInput.value : '').trim();
@@ -777,6 +874,8 @@ const inA = words.join(' ');
         acepta_avisos: !!(consentInput && consentInput.checked),
         idioma: form.dataset.lang,
         origen,
+        empresa: honeyInput ? honeyInput.value : '',
+        turnstile: token,
       };
       sendRequest(payload);
     }
