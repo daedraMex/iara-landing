@@ -171,6 +171,8 @@
   ],
   "errorNetwork": "We couldn't connect. Check your connection and try again.",
   "errorGeneric": "Something went wrong. Please try again.",
+  "errorCaptcha": "We couldn't verify that you're human, please try again",
+  "errorLimit": "Too many attempts, please wait a bit",
   "retry": "Try again",
   "legalPending": "[TEXTO LEGAL PENDIENTE]",
   "backHome": "Back to home",

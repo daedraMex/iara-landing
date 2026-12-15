@@ -171,6 +171,8 @@
   ],
   "errorNetwork": "No hemos podido conectarnos. Revisa tu conexión e inténtalo de nuevo.",
   "errorGeneric": "Algo ha salido mal. Inténtalo de nuevo.",
+  "errorCaptcha": "No pudimos verificar que eres persona, intenta de nuevo",
+  "errorLimit": "Demasiados intentos, espera un rato",
   "retry": "Reintentar",
   "legalPending": "[TEXTO LEGAL PENDIENTE]",
   "backHome": "Volver al inicio",
