@@ -102,3 +102,13 @@ supabase/migrations/001_registros.sql
 - Aviso de privacidad y bases/reglamento: los links existen en el diseño; dejar páginas
   placeholder `/privacidad` y `/bases` con "[TEXTO LEGAL PENDIENTE]".
 - Dominio final: pendiente.
+
+
+## Acceso a GitHub
+
+- git ya tiene credenciales: `git push` a tu rama funciona sin hacer nada.
+- Para la API (abrir PRs, comentar), pide un token fresco con `github-token`:
+  `curl -H "Authorization: Bearer $(github-token)" https://api.github.com/...`
+  o `GH_TOKEN=$(github-token) gh pr create ...` si `gh` está instalado.
+- Nunca imprimas, copies ni guardes el token ni la llave de `/root/.config/github-app/`.
+- `main` está protegido: no intentes hacer push ahí; todo va por PR.
