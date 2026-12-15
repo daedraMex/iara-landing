@@ -38,3 +38,8 @@ create policy "la landing puede registrar"
 -- Para ver cuántos van (en el SQL Editor):
 --   select count(*), count(*) filter (where quiere_album) as album, idioma
 --   from public.registros group by rollup (idioma);
+
+-- Sin estos permisos, Supabase responde 401 (42501) aunque la política RLS exista.
+-- Solo INSERT: la llave pública nunca debe poder leer la lista.
+grant usage on schema public to anon;
+grant insert on public.registros to anon;
