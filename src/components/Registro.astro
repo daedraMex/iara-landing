@@ -17,6 +17,19 @@ const turnstileLang: Record<Lang, string> = {
   en: 'en',
   pt: 'pt-br',
 };
+const defaultCountry = t.waPrefix.replace('+', '');
+const waCountries = [
+  { code: '52', name: t.waCountries.mx },
+  { code: '1', name: t.waCountries.usca },
+  { code: '34', name: t.waCountries.es },
+  { code: '55', name: t.waCountries.br },
+  { code: '54', name: t.waCountries.ar },
+  { code: '57', name: t.waCountries.co },
+  { code: '56', name: t.waCountries.cl },
+  { code: '51', name: t.waCountries.pe },
+  { code: '58', name: t.waCountries.ve },
+  { code: '502', name: t.waCountries.gt },
+];
 ---
 
 <section id="registro" class="registro">
@@ -43,11 +56,13 @@ const turnstileLang: Record<Lang, string> = {
       id="registro-form"
       novalidate
       data-lang={lang}
-      data-wa-prefix={t.waPrefix}
       data-error-network={t.errorNetwork}
       data-error-generic={t.errorGeneric}
       data-error-captcha={t.errorCaptcha}
       data-error-limit={t.errorLimit}
+      data-error-email={t.emailError}
+      data-error-wa={t.waError}
+      data-error-wa-code={t.waCodeError}
       data-turnstile-lang={turnstileLang[lang]}
     >
       <label for="correo">{t.emailLabel}</label>
@@ -58,12 +73,42 @@ const turnstileLang: Record<Lang, string> = {
         required
         maxlength="254"
         autocomplete="email"
+        autocapitalize="none"
+        spellcheck="false"
         placeholder={t.emailPh}
       />
+      <p class="field-error" id="correo-error" aria-live="polite" hidden></p>
 
       <label for="whats">{t.waLabel}</label>
       <div class="wa-row">
-        <span class="wa-prefix">{t.waPrefix}</span>
+        <select
+          id="wa-pais"
+          name="wa_pais"
+          class="wa-select"
+          aria-label={t.waCountry}
+        >
+          {waCountries.map((country) => (
+            <option value={country.code} selected={country.code === defaultCountry}>
+              {country.name} +{country.code}
+            </option>
+          ))}
+          <option value="other">{t.waCountries.other}</option>
+        </select>
+      </div>
+      <div class="wa-number-row">
+        <span class="wa-prefix" id="wa-prefix-view" aria-hidden="true">+{defaultCountry}</span>
+        <input
+          id="wa-otra-lada"
+          name="wa_otra_lada"
+          class="wa-code-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="5"
+          autocomplete="off"
+          placeholder={t.waCodePh}
+          aria-label={t.waCodeLabel}
+          hidden
+        />
         <input
           id="whats"
           name="whatsapp"
@@ -74,6 +119,8 @@ const turnstileLang: Record<Lang, string> = {
           placeholder={t.waPh}
         />
       </div>
+      <p class="field-error" id="wa-code-error" aria-live="polite" hidden></p>
+      <p class="field-error" id="whats-error" aria-live="polite" hidden></p>
 
       <label class="check">
         <input type="checkbox" id="quiere-album" name="quiere_album" />
@@ -206,7 +253,9 @@ const turnstileLang: Record<Lang, string> = {
   }
 
   input[type='email'],
-  input[type='tel'] {
+  input[type='tel'],
+  .wa-select,
+  .wa-code-input {
     width: 100%;
     background: var(--color-bg);
     border: 2px solid var(--color-border);
@@ -215,31 +264,66 @@ const turnstileLang: Record<Lang, string> = {
     color: var(--color-ink);
     font-size: 16px;
     font-family: inherit;
+    min-height: 54px;
   }
 
   input[type='email']::placeholder,
-  input[type='tel']::placeholder {
+  input[type='tel']::placeholder,
+  .wa-code-input::placeholder {
     color: #7C80A6;
   }
 
   .wa-row {
     display: flex;
     gap: 8px;
+    min-width: 0;
+  }
+
+  .wa-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .wa-number-row {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
   }
 
   .wa-prefix {
     display: flex;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 14px;
     border-radius: 16px;
     background: var(--color-lav);
     font-weight: 700;
     flex: 0 0 auto;
+    min-height: 54px;
   }
 
-  .wa-row input {
+  .wa-code-input {
+    flex: 0 0 92px;
+    width: 92px;
+    padding: 15px 12px;
+    text-align: center;
+  }
+
+  .wa-number-row input[type='tel'] {
     flex: 1 1 auto;
     min-width: 0;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--color-pink);
+  }
+
+  .field-error {
+    margin: -8px 0 0;
+    color: #A3123F;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
   }
 
   .check {
@@ -586,7 +670,13 @@ const turnstileLang: Record<Lang, string> = {
   const form = document.getElementById('registro-form');
   if (form) {
     const emailInput = document.getElementById('correo');
+    const emailErrorEl = document.getElementById('correo-error');
+    const waSelect = document.getElementById('wa-pais');
+    const waCustomCode = document.getElementById('wa-otra-lada');
+    const waPrefixView = document.getElementById('wa-prefix-view');
     const waInput = document.getElementById('whats');
+    const waErrorEl = document.getElementById('whats-error');
+    const waCodeErrorEl = document.getElementById('wa-code-error');
     const albumInput = document.getElementById('quiere-album');
     const consentInput = document.getElementById('acepta-avisos');
     const honeyInput = document.getElementById('empresa');
@@ -844,11 +934,161 @@ const turnstileLang: Record<Lang, string> = {
       }
     }
 
+    const EMAIL_MAX = 254;
+    const EMAIL_LOCAL_MAX = 64;
+    const TLD_RE = /^[A-Za-z]{2,}$/;
+    const E164_RE = /^\+[1-9][0-9]{7,14}$/;
+    const WA_RULES = {
+      '52': [10, 10],
+      '1': [10, 10],
+      '34': [9, 9],
+      '55': [10, 11],
+      '54': [10, 10],
+      '57': [10, 10],
+    };
+    const WA_DEFAULT_RULE = [6, 12];
+    const KNOWN_CODES = ['502', '52', '34', '55', '54', '57', '56', '51', '58', '1'];
+
+    function setFieldError(input, errorEl, message, id) {
+      if (!errorEl) return;
+      errorEl.textContent = message || '';
+      errorEl.hidden = !message;
+      if (!input) return;
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    }
+
+    function normalizeEmail(raw) {
+      const email = (raw || '').trim();
+      if (!email || email.length > EMAIL_MAX) return null;
+      if (/\s/.test(email) || email.includes('..')) return null;
+      const partes = email.split('@');
+      if (partes.length !== 2) return null;
+      const [local, dominio] = partes;
+      if (!local || local.length > EMAIL_LOCAL_MAX) return null;
+      if (local.startsWith('.') || local.endsWith('.')) return null;
+      if (!dominio || dominio.length > 253) return null;
+      const etiquetas = dominio.split('.');
+      if (etiquetas.length < 2 || etiquetas.some((e) => !e || e.length > 63)) return null;
+      if (!TLD_RE.test(etiquetas[etiquetas.length - 1])) return null;
+      return email;
+    }
+
+    function validateEmailField(show) {
+      const email = normalizeEmail(emailInput ? emailInput.value : '');
+      setFieldError(
+        emailInput,
+        emailErrorEl,
+        show && !email ? form.dataset.errorEmail : '',
+        'correo-error'
+      );
+      return email;
+    }
+
+    function readCountry() {
+      const selected = waSelect ? waSelect.value : '52';
+      if (selected !== 'other') return { code: selected, ok: true };
+      const raw = waCustomCode ? waCustomCode.value : '';
+      const code = raw
+        .trim()
+        .replace(/[\s\-().]/g, '')
+        .replace(/^\+/, '');
+      return { code, ok: /^[1-9][0-9]{0,2}$/.test(code) };
+    }
+
+    function validWaLength(national, code) {
+      const rule = WA_RULES[code] || WA_DEFAULT_RULE;
+      return national.length >= rule[0] && national.length <= rule[1];
+    }
+
+    function parseWhatsapp() {
+      const raw = waInput ? waInput.value.trim() : '';
+      if (!raw) return { codeOk: true, phoneOk: true, value: null };
+      const compact = raw.replace(/[\s\-().]/g, '');
+      if (!compact) return { codeOk: true, phoneOk: false, value: null };
+      if (compact.startsWith('+')) {
+        if (!E164_RE.test(compact)) return { codeOk: true, phoneOk: false, value: null };
+        for (const code of KNOWN_CODES) {
+          if (compact.startsWith(`+${code}`)) {
+            const ok = validWaLength(compact.slice(1 + code.length), code);
+            return { codeOk: true, phoneOk: ok, value: ok ? compact : null };
+          }
+        }
+        return { codeOk: true, phoneOk: true, value: compact };
+      }
+      const country = readCountry();
+      if (!country.ok) return { codeOk: false, phoneOk: true, value: null };
+      if (!/^[0-9]+$/.test(compact)) return { codeOk: true, phoneOk: false, value: null };
+      let national = compact;
+      if (
+        national.startsWith(country.code) &&
+        validWaLength(national.slice(country.code.length), country.code)
+      ) {
+        national = national.slice(country.code.length);
+      }
+      if (!validWaLength(national, country.code)) {
+        return { codeOk: true, phoneOk: false, value: null };
+      }
+      const full = `+${country.code}${national}`;
+      if (!E164_RE.test(full)) return { codeOk: true, phoneOk: false, value: null };
+      return { codeOk: true, phoneOk: true, value: full };
+    }
+
+    function validateWhatsAppField(show) {
+      const result = parseWhatsapp();
+      setFieldError(
+        waCustomCode,
+        waCodeErrorEl,
+        show && !result.codeOk ? form.dataset.errorWaCode : '',
+        'wa-code-error'
+      );
+      setFieldError(
+        waInput,
+        waErrorEl,
+        show && !result.phoneOk ? form.dataset.errorWa : '',
+        'whats-error'
+      );
+      return result;
+    }
+
+    function syncCountryView() {
+      if (!waSelect) return;
+      const selected = waSelect.value;
+      const isOther = selected === 'other';
+      if (waPrefixView) {
+        waPrefixView.hidden = isOther;
+        if (!isOther) waPrefixView.textContent = `+${selected}`;
+      }
+      if (waCustomCode) {
+        waCustomCode.hidden = !isOther;
+        if (!isOther) waCustomCode.value = '';
+      }
+    }
+
     function handleSubmit(event) {
       event.preventDefault();
-      const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
+      const rawEmail = emailInput ? emailInput.value : '';
       if (honeyInput && honeyInput.value) {
-        showSuccess(email);
+        showSuccess(rawEmail.trim());
+        return;
+      }
+      const email = validateEmailField(true);
+      if (!email) {
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      const wa = validateWhatsAppField(true);
+      if (!wa.codeOk) {
+        if (waCustomCode) waCustomCode.focus();
+        return;
+      }
+      if (!wa.phoneOk) {
+        if (waInput) waInput.focus();
         return;
       }
       if (!form.checkValidity()) {
@@ -861,9 +1101,7 @@ const turnstileLang: Record<Lang, string> = {
         showError(form.dataset.errorCaptcha);
         return;
       }
-      const waNumber = (waInput && waInput.value ? waInput.value : '').trim();
-      const prefix = form.dataset.waPrefix || '';
-      const whatsapp = waNumber ? `${prefix} ${waNumber}`.trim() : null;
+      const whatsapp = wa.value;
       const params = new URLSearchParams(location.search);
       const rawOrigin = params.get('utm_source') || document.referrer || '';
       const origen = rawOrigin ? rawOrigin.slice(0, 200) : null;
@@ -879,6 +1117,51 @@ const turnstileLang: Record<Lang, string> = {
       };
       sendRequest(payload);
     }
+
+    if (emailInput) {
+      emailInput.addEventListener('blur', () => validateEmailField(true));
+      emailInput.addEventListener('input', () => {
+        if (emailInput.getAttribute('aria-invalid') === 'true') validateEmailField(true);
+      });
+    }
+    if (waInput) {
+      waInput.addEventListener('blur', () => validateWhatsAppField(true));
+      waInput.addEventListener('input', () => {
+        const hasError =
+          waInput.getAttribute('aria-invalid') === 'true' ||
+          (waCustomCode && waCustomCode.getAttribute('aria-invalid') === 'true');
+        if (hasError) validateWhatsAppField(true);
+      });
+    }
+    if (waCustomCode) {
+      waCustomCode.addEventListener('blur', () => {
+        if (waInput && waInput.value.trim() !== '') validateWhatsAppField(true);
+      });
+      waCustomCode.addEventListener('input', () => {
+        if (
+          waInput &&
+          waInput.value.trim() !== '' &&
+          waCustomCode.getAttribute('aria-invalid') === 'true'
+        ) {
+          validateWhatsAppField(true);
+        }
+      });
+    }
+    if (waSelect) {
+      waSelect.addEventListener('change', () => {
+        const hadError =
+          (waInput && waInput.getAttribute('aria-invalid') === 'true') ||
+          (waCustomCode && waCustomCode.getAttribute('aria-invalid') === 'true');
+        syncCountryView();
+        if (hadError) {
+          validateWhatsAppField(true);
+        } else {
+          setFieldError(waCustomCode, waCodeErrorEl, '', 'wa-code-error');
+          setFieldError(waInput, waErrorEl, '', 'whats-error');
+        }
+      });
+    }
+    syncCountryView();
 
     form.addEventListener('submit', handleSubmit);
     if (retryBtn) {

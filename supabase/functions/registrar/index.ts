@@ -10,7 +10,10 @@ const ALLOWED_ORIGINS = new Set([
 
 const ALLOWED_HOSTNAMES = new Set(['iaraplay.com', 'www.iaraplay.com']);
 const IDIOMAS = new Set(['es', 'es-ES', 'en', 'pt']);
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const EMAIL_MAX = 254;
+const EMAIL_LOCAL_MAX = 64;
+const TLD_RE = /^[A-Za-z]{2,}$/;
+const WHATSAPP_E164_RE = /^\+[1-9][0-9]{7,14}$/;
 const MAX_INTENTOS_HORA = 10;
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -32,25 +35,65 @@ export type ResultadoValidacion =
   | { ok: true; data: RegistroValido }
   | { ok: false };
 
+// Mismas reglas de correo que el formulario de la landing:
+// parte@dominio.tld, sin espacios, sin "..", dominio con al menos un punto,
+// TLD de 2+ letras, total <= 254 y parte local <= 64.
+function normalizarEmail(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const email = raw.trim();
+  if (!email || email.length > EMAIL_MAX) return null;
+  if (/\s/.test(email) || email.includes('..')) return null;
+  const partes = email.split('@');
+  if (partes.length !== 2) return null;
+  const [local, dominio] = partes;
+  if (!local || local.length > EMAIL_LOCAL_MAX) return null;
+  if (local.startsWith('.') || local.endsWith('.')) return null;
+  if (!dominio || dominio.length > 253) return null;
+  const etiquetas = dominio.split('.');
+  if (etiquetas.length < 2 || etiquetas.some((e) => !e || e.length > 63)) {
+    return null;
+  }
+  if (!TLD_RE.test(etiquetas[etiquetas.length - 1])) return null;
+  return email;
+}
+
+// Normaliza WhatsApp a E.164. Compatible con la landing publicada:
+// acepta "+52 5512345678" y también el "+52" repetido ("+52 +527296626087").
+function normalizarWhatsapp(raw: unknown): string | null {
+  if (typeof raw !== 'string' || raw.length > 64) return null;
+  const compacto = raw.trim().replace(/[\s\-().]/g, '');
+  if (!compacto || !/^\+[0-9+]+$/.test(compacto)) return null;
+  const digitos = compacto.slice(1).replace(/\+/g, '');
+  if (!/^[0-9]+$/.test(digitos)) return null;
+  let numero = `+${digitos}`;
+  while (numero.startsWith('+5252') && numero.length > 13) {
+    numero = `+52${numero.slice(5)}`;
+  }
+  return WHATSAPP_E164_RE.test(numero) ? numero : null;
+}
+
 // Validación pura con las mismas reglas que la tabla public.registros
-// (supabase/migrations/001_registros.sql).
+// (supabase/migrations/001_registros.sql) y el formulario de la landing.
 export function validar(body: unknown): ResultadoValidacion {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { ok: false };
   }
   const b = body as Record<string, unknown>;
 
-  const email = typeof b.email === 'string' ? b.email : '';
-  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+  const email = normalizarEmail(b.email);
+  if (!email) {
     return { ok: false };
   }
 
   let whatsapp: string | null = null;
   if (b.whatsapp !== undefined && b.whatsapp !== null) {
-    if (typeof b.whatsapp !== 'string' || b.whatsapp.length > 30) {
+    if (typeof b.whatsapp !== 'string') {
       return { ok: false };
     }
-    whatsapp = b.whatsapp;
+    if (b.whatsapp.trim() !== '') {
+      whatsapp = normalizarWhatsapp(b.whatsapp);
+      if (!whatsapp) return { ok: false };
+    }
   }
 
   if (b.acepta_avisos !== true) {
